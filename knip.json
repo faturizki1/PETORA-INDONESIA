@@ -1,0 +1,16 @@
+{
+  "entry": [
+    "src/app/**/page.tsx",
+    "src/app/api/**/route.ts",
+    "src/modules/*/index.ts",
+    "scripts/*.ts",
+    "e2e/**/*.spec.ts",
+    "playwright.config.ts"
+  ],
+  "project": [
+    "src/**/*.{ts,tsx}",
+    "src/**/*.css",
+    "scripts/**/*.ts",
+    "e2e/**/*.ts"
+  ]
+}

@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { connection } from "next/server";
 import {
   ArrowRight,
   CalendarDays,
@@ -7,6 +9,11 @@ import {
   Store,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+
+async function CopyrightYear() {
+  await connection();
+  return new Date().getFullYear();
+}
 
 const platformAreas = [
   {
@@ -49,13 +56,27 @@ export default function Home() {
           </span>
           <span className="text-lg">PETORA INDONESIA</span>
         </a>
-        <a
-          className="hidden items-center gap-2 rounded-full border border-[#d6e2d9] px-4 py-2 text-sm font-medium transition hover:border-[#24765c] hover:text-[#24765c] sm:inline-flex"
-          href="#platform"
-        >
-          Kenali platform
-          <ArrowRight aria-hidden="true" size={16} />
-        </a>
+        <nav aria-label="Navigasi akun" className="flex items-center gap-3">
+          <a
+            className="rounded-full px-3 py-2 text-sm font-medium text-[#526c63] transition hover:text-[#24765c]"
+            href="/auth/sign-in"
+          >
+            Masuk
+          </a>
+          <a
+            className="rounded-full bg-[#1f7057] px-4 py-2 text-sm font-medium text-white transition hover:bg-[#185c47]"
+            href="/auth/sign-up"
+          >
+            Daftar
+          </a>
+          <a
+            className="hidden items-center gap-2 rounded-full border border-[#d6e2d9] px-4 py-2 text-sm font-medium transition hover:border-[#24765c] hover:text-[#24765c] lg:inline-flex"
+            href="#platform"
+          >
+            Kenali platform
+            <ArrowRight aria-hidden="true" size={16} />
+          </a>
+        </nav>
       </header>
 
       <section
@@ -79,6 +100,7 @@ export default function Home() {
           <Button
             className="mt-9 h-auto rounded-full bg-[#1f7057] px-6 py-3.5 font-medium text-white transition hover:bg-[#185c47]"
             render={<a href="#platform" />}
+            nativeButton={false}
           >
             Jelajahi ekosistem
             <ArrowRight aria-hidden="true" size={18} />
@@ -161,7 +183,10 @@ export default function Home() {
       </section>
 
       <footer className="mx-auto flex w-full max-w-7xl flex-col gap-2 px-6 py-8 text-sm text-[#668076] sm:flex-row sm:items-center sm:justify-between lg:px-10">
-        <p>© {new Date().getFullYear()} PETORA INDONESIA</p>
+        <p>
+          © <Suspense fallback="2026"><CopyrightYear /></Suspense> PETORA
+          INDONESIA
+        </p>
         <p>One Platform. Complete Pet Care Ecosystem.</p>
       </footer>
     </main>

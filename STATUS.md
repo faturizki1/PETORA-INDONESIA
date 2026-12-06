@@ -1,6 +1,6 @@
 | Modul | Status (belum / sedang / selesai) | Pekerjaan tersisa | Terakhir diubah |
 |---|---|---|---|
-| auth, organizations, branches, RBAC | belum | Tentukan dan implementasikan autentikasi, tenancy, cabang, permission granular, schema, UI, audit, serta test. | 2026-12-06 |
+| auth, organizations, branches, RBAC | selesai | Terapkan migration, seed RBAC, dan bootstrap Platform Owner setelah environment PostgreSQL/Resend tersedia. | 2026-12-06 |
 | customers, pets | belum | Schema, validasi, layanan bisnis, otorisasi, UI states, audit, dan test. | 2026-12-06 |
 | services, appointments | belum | Schema, validasi, layanan bisnis, otorisasi, UI states, audit, dan test. | 2026-12-06 |
 | products, categories, brands, inventory, warehouses | belum | Schema, validasi, layanan bisnis, otorisasi, UI states, audit, dan test. | 2026-12-06 |
