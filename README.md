@@ -1,8 +1,8 @@
-PETORA INDONESIA
+# PETORA INDONESIA
 
-Integrated Petshop, Pet Care & Pet Health Management Platform
+**Integrated Petshop, Pet Care & Pet Health Management Platform**
 
-One Platform. Complete Pet Care Ecosystem.
+> One Platform. Complete Pet Care Ecosystem.
 
 PETORA INDONESIA adalah platform digital terintegrasi yang dirancang untuk mengelola seluruh ekosistem bisnis hewan peliharaan dalam satu sistem. Platform ini menggabungkan operasional Petshop, layanan Pet Care, Veterinary Management, Digital Pet Health Records, E-Commerce, Point of Sale (POS), Inventory, Finance, Customer Relationship Management, dan Business Intelligence.
 
@@ -12,31 +12,71 @@ Platform menyediakan pengalaman berbeda untuk pelanggan, staf operasional, tenag
 
 ---
 
-1. Project Overview
+## Daftar Isi
 
-Informasi| Detail
-Nama Platform| PETORA INDONESIA
-Platform Type| Integrated Pet Business Management System
-Product Category| Petshop, Pet Care, Veterinary & E-Commerce
-Architecture| Modular Monolith
-Frontend| Next.js 16
-Language| TypeScript
-Database| PostgreSQL
-ORM| Drizzle ORM
-Authentication| Better Auth
-Styling| Tailwind CSS
-UI Components| shadcn/ui
-Validation| Zod
-Currency| Indonesian Rupiah (IDR)
-Default Timezone| Asia/Jakarta
-Default Language| Bahasa Indonesia
-Application Type| Full-Stack Web Application
+1. [Project Overview](#1-project-overview)
+2. [Product Ecosystem](#2-product-ecosystem)
+3. [User Roles & Access Management](#3-user-roles--access-management)
+4. [Customer Portal](#4-customer-portal)
+5. [Petshop Commerce Management](#5-petshop-commerce-management)
+6. [Pet Care Operations](#6-pet-care-operations)
+7. [Staff & Human Resource Management](#7-staff--human-resource-management)
+8. [Supplier & Procurement Management](#8-supplier--procurement-management)
+9. [Finance Management](#9-finance-management)
+10. [Accounting Management](#10-accounting-management)
+11. [Customer Relationship Management (CRM)](#11-customer-relationship-management-crm)
+12. [Marketing & Loyalty Management](#12-marketing--loyalty-management)
+13. [Review & Feedback Management](#13-review--feedback-management)
+14. [Notification & Automation Engine](#14-notification--automation-engine)
+15. [Business Intelligence & Analytics](#15-business-intelligence--analytics)
+16. [Multi-Branch Management](#16-multi-branch-management)
+17. [System Administration](#17-system-administration)
+18. [Technology Stack](#18-technology-stack)
+19. [System Architecture](#19-system-architecture)
+20. [Repository Structure](#20-repository-structure)
+21. [Database Architecture](#21-database-architecture)
+22. [Business Workflow Integration](#22-business-workflow-integration)
+23. [Environment Configuration](#23-environment-configuration)
+24. [Installation & Development](#24-installation--development)
+25. [Security Architecture](#25-security-architecture)
+26. [Testing Strategy](#26-testing-strategy)
+27. [Production Deployment](#27-production-deployment)
+28. [Development Standards](#28-development-standards)
+29. [Documentation Structure](#29-documentation-structure)
+30. [Product Completion Standards](#30-product-completion-standards)
+31. [Product Scope](#31-product-scope)
+32. [Contribution Guidelines](#32-contribution-guidelines)
+33. [License](#33-license)
+34. [Brand Identity](#34-brand-identity)
 
-Product Vision
+---
+
+## 1. Project Overview
+
+| Informasi | Detail |
+|---|---|
+| Nama Platform | PETORA INDONESIA |
+| Platform Type | Integrated Pet Business Management System |
+| Product Category | Petshop, Pet Care, Veterinary & E-Commerce |
+| Architecture | Modular Monolith |
+| Frontend | Next.js 16 |
+| Language | TypeScript |
+| Database | PostgreSQL |
+| ORM | Drizzle ORM |
+| Authentication | Better Auth |
+| Styling | Tailwind CSS |
+| UI Components | shadcn/ui |
+| Validation | Zod |
+| Currency | Indonesian Rupiah (IDR) |
+| Default Timezone | Asia/Jakarta |
+| Default Language | Bahasa Indonesia |
+| Application Type | Full-Stack Web Application |
+
+### Product Vision
 
 Menjadi platform digital terintegrasi yang menghubungkan pemilik hewan, penyedia produk, layanan perawatan, tenaga profesional, dan pengelola bisnis dalam satu ekosistem.
 
-Product Mission
+### Product Mission
 
 1. Menyediakan sistem pengelolaan Petshop dan Pet Care yang terintegrasi.
 2. Mempermudah pelanggan dalam mengelola kebutuhan hewan peliharaan.
@@ -48,11 +88,11 @@ Product Mission
 
 ---
 
-2. Product Ecosystem
+## 2. Product Ecosystem
 
 PETORA INDONESIA dibangun berdasarkan integrasi beberapa domain bisnis.
 
-2.1. Customer Ecosystem
+### 2.1. Customer Ecosystem
 
 Sistem yang digunakan pelanggan untuk:
 
@@ -67,7 +107,7 @@ Sistem yang digunakan pelanggan untuk:
 - Mendapatkan notifikasi.
 - Mengelola membership.
 
-2.2. Petshop Commerce Ecosystem
+### 2.2. Petshop Commerce Ecosystem
 
 Sistem perdagangan produk hewan:
 
@@ -82,7 +122,7 @@ Sistem perdagangan produk hewan:
 - Inventory Management.
 - Subscription Commerce.
 
-2.3. Pet Care Ecosystem
+### 2.3. Pet Care Ecosystem
 
 Sistem operasional layanan:
 
@@ -97,7 +137,7 @@ Sistem operasional layanan:
 - Staff Scheduling.
 - Service Reporting.
 
-2.4. Business Management Ecosystem
+### 2.4. Business Management Ecosystem
 
 Sistem administrasi bisnis:
 
@@ -115,36 +155,37 @@ Sistem administrasi bisnis:
 
 ---
 
-3. User Roles & Access Management
+## 3. User Roles & Access Management
 
 PETORA menggunakan Role-Based Access Control (RBAC) dengan permission granular.
 
-3.1. System Roles
+### 3.1. System Roles
 
-Role| Deskripsi
-Platform Owner| Pemilik platform
-Super Admin| Administrator tertinggi
-Business Owner| Pemilik bisnis
-Business Admin| Administrator bisnis
-Branch Manager| Pengelola cabang
-Operations Manager| Pengelola operasional
-Veterinarian| Tenaga medis hewan
-Veterinary Assistant| Asisten tenaga medis
-Groomer| Petugas grooming
-Boarding Staff| Petugas penitipan
-Cashier| Petugas kasir
-Inventory Staff| Petugas inventaris
-Warehouse Staff| Petugas gudang
-Procurement Staff| Petugas pengadaan
-Finance Staff| Petugas keuangan
-Accountant| Petugas akuntansi
-Marketing Staff| Petugas pemasaran
-Customer Service| Pelayanan pelanggan
-Customer| Pemilik hewan
+| Role | Deskripsi |
+|---|---|
+| Platform Owner | Pemilik platform |
+| Super Admin | Administrator tertinggi |
+| Business Owner | Pemilik bisnis |
+| Business Admin | Administrator bisnis |
+| Branch Manager | Pengelola cabang |
+| Operations Manager | Pengelola operasional |
+| Veterinarian | Tenaga medis hewan |
+| Veterinary Assistant | Asisten tenaga medis |
+| Groomer | Petugas grooming |
+| Boarding Staff | Petugas penitipan |
+| Cashier | Petugas kasir |
+| Inventory Staff | Petugas inventaris |
+| Warehouse Staff | Petugas gudang |
+| Procurement Staff | Petugas pengadaan |
+| Finance Staff | Petugas keuangan |
+| Accountant | Petugas akuntansi |
+| Marketing Staff | Petugas pemasaran |
+| Customer Service | Pelayanan pelanggan |
+| Customer | Pemilik hewan |
 
 Role dapat dikembangkan dan dikonfigurasi sesuai kebutuhan organisasi.
 
-3.2. Permission Management
+### 3.2. Permission Management
 
 Permission tidak hanya ditentukan berdasarkan nama role.
 
@@ -163,7 +204,7 @@ Sistem mendukung:
 
 Setiap pemeriksaan permission wajib dilakukan pada sisi server.
 
-3.3. Multi-Organization & Multi-Branch Access
+### 3.3. Multi-Organization & Multi-Branch Access
 
 Sistem dirancang mendukung:
 
@@ -179,13 +220,13 @@ Data pelanggan dan hewan tetap memiliki identitas terpusat, sedangkan transaksi 
 
 ---
 
-4. Customer Portal
+## 4. Customer Portal
 
 Customer Portal merupakan antarmuka utama pelanggan PETORA.
 
 Pelanggan memiliki satu akun untuk mengakses seluruh kebutuhan Petshop dan Pet Care.
 
-4.1. Customer Dashboard
+### 4.1. Customer Dashboard
 
 Informasi:
 
@@ -206,7 +247,7 @@ Informasi:
 - Ringkasan pengeluaran.
 - Rekomendasi produk dan layanan.
 
-4.2. Customer Profile
+### 4.2. Customer Profile
 
 - Personal information.
 - Profile photo.
@@ -222,7 +263,7 @@ Informasi:
 - Account security.
 - Account deletion request.
 
-4.3. Multiple Pet Management
+### 4.3. Multiple Pet Management
 
 Satu akun pelanggan dapat memiliki banyak hewan.
 
@@ -248,7 +289,7 @@ Setiap hewan memiliki:
 - Catatan pemilik.
 - Dokumen pendukung.
 
-4.4. Digital Pet Identity
+### 4.4. Digital Pet Identity
 
 Fitur:
 
@@ -260,9 +301,9 @@ Fitur:
 - Owner Information.
 - Medical Summary.
 
-QR Code tidak boleh membuka seluruh informasi pribadi secara publik. Akses terhadap informasi lengkap tetap memerlukan autentikasi dan otorisasi.
+> QR Code tidak boleh membuka seluruh informasi pribadi secara publik. Akses terhadap informasi lengkap tetap memerlukan autentikasi dan otorisasi.
 
-4.5. Customer Pet Health Dashboard
+### 4.5. Customer Pet Health Dashboard
 
 Fitur:
 
@@ -281,7 +322,7 @@ Fitur:
 - Medical Attachments.
 - Follow-up Schedule.
 
-Weight Tracking
+#### Weight Tracking
 
 - Pencatatan berat badan.
 - Grafik perkembangan.
@@ -290,7 +331,7 @@ Weight Tracking
 - Identitas petugas.
 - Catatan kondisi.
 
-Vaccination Tracker
+#### Vaccination Tracker
 
 - Jenis vaksin.
 - Tanggal pemberian.
@@ -300,7 +341,7 @@ Vaccination Tracker
 - Sertifikat vaksin.
 - Status vaksinasi.
 
-Medication Tracker
+#### Medication Tracker
 
 - Nama obat.
 - Dosis sesuai resep.
@@ -311,7 +352,7 @@ Medication Tracker
 - Catatan penggunaan.
 - Status pengobatan.
 
-Health Timeline
+#### Health Timeline
 
 Semua aktivitas kesehatan dan perawatan ditampilkan berdasarkan waktu.
 
@@ -326,9 +367,9 @@ Contoh:
 - Pengukuran berat badan.
 - Kontrol lanjutan.
 
-Data medis harus dibuat atau diverifikasi oleh petugas yang berwenang.
+> Data medis harus dibuat atau diverifikasi oleh petugas yang berwenang.
 
-4.6. Customer Booking Center
+### 4.6. Customer Booking Center
 
 - Service catalog.
 - Service detail.
@@ -346,7 +387,7 @@ Data medis harus dibuat atau diverifikasi oleh petugas yang berwenang.
 - Appointment history.
 - Service feedback.
 
-4.7. Customer Shopping Center
+### 4.7. Customer Shopping Center
 
 - Product catalog.
 - Product search.
@@ -366,7 +407,7 @@ Data medis harus dibuat atau diverifikasi oleh petugas yang berwenang.
 - Purchase history.
 - Reorder.
 
-4.8. Customer Loyalty
+### 4.8. Customer Loyalty
 
 - Membership.
 - Membership tiers.
@@ -383,9 +424,9 @@ Data medis harus dibuat atau diverifikasi oleh petugas yang berwenang.
 
 ---
 
-5. Petshop Commerce Management
+## 5. Petshop Commerce Management
 
-5.1. Product Management
+### 5.1. Product Management
 
 - Product CRUD.
 - Product categories.
@@ -409,25 +450,25 @@ Data medis harus dibuat atau diverifikasi oleh petugas yang berwenang.
 - Related products.
 - Recommended products.
 
-5.2. Product Categories
+### 5.2. Product Categories
 
 Kategori dapat memiliki struktur bertingkat.
 
 Contoh:
 
-- Food
+- **Food**
   - Dog Food.
   - Cat Food.
   - Small Animal Food.
-- Accessories
+- **Accessories**
   - Collars.
   - Leashes.
   - Clothing.
-- Health
+- **Health**
   - Vitamins.
   - Supplements.
   - Pet Hygiene.
-- Grooming Supplies
+- **Grooming Supplies**
   - Shampoo.
   - Brushes.
   - Nail Clippers.
@@ -435,7 +476,7 @@ Contoh:
 - Cages & Carriers.
 - Litter & Hygiene.
 
-5.3. Inventory Management
+### 5.3. Inventory Management
 
 - Stock management.
 - Stock reservation.
@@ -454,7 +495,7 @@ Contoh:
 - Expired product alerts.
 - Inventory reports.
 
-5.4. Warehouse Management
+### 5.4. Warehouse Management
 
 - Multiple warehouses.
 - Warehouse locations.
@@ -466,7 +507,7 @@ Contoh:
 - Dispatch.
 - Stock reconciliation.
 
-5.5. Point of Sale (POS)
+### 5.5. Point of Sale (POS)
 
 - POS dashboard.
 - Barcode scanner.
@@ -491,7 +532,7 @@ Contoh:
 - Cash reconciliation.
 - POS reporting.
 
-5.6. Order Management
+### 5.6. Order Management
 
 - Order creation.
 - Order details.
@@ -505,7 +546,7 @@ Contoh:
 - Order invoice.
 - Order history.
 
-Order status:
+**Order status:**
 
 - Pending.
 - Awaiting Payment.
@@ -520,7 +561,7 @@ Order status:
 - Refunded.
 - Partially Refunded.
 
-5.7. Shipping Management
+### 5.7. Shipping Management
 
 - Shipping address.
 - Shipping zones.
@@ -533,7 +574,7 @@ Order status:
 - Store pickup.
 - Delivery confirmation.
 
-5.8. Subscription Commerce
+### 5.8. Subscription Commerce
 
 - Recurring products.
 - Subscription plans.
@@ -546,13 +587,13 @@ Order status:
 - Renewal notifications.
 - Subscription history.
 
-Recurring charges must use explicit customer authorization and provider-supported payment mechanisms.
+> Recurring charges must use explicit customer authorization and provider-supported payment mechanisms.
 
 ---
 
-6. Pet Care Operations
+## 6. Pet Care Operations
 
-6.1. Service Management
+### 6.1. Service Management
 
 - Service categories.
 - Service catalog.
@@ -566,7 +607,7 @@ Recurring charges must use explicit customer authorization and provider-supporte
 - Service capacity.
 - Service status.
 
-Jenis layanan:
+**Jenis layanan:**
 
 - Grooming.
 - Bathing.
@@ -579,7 +620,7 @@ Jenis layanan:
 - Pet Boarding.
 - Specialized Care.
 
-6.2. Appointment Management
+### 6.2. Appointment Management
 
 - Online booking.
 - Admin booking.
@@ -601,7 +642,7 @@ Jenis layanan:
 - Check-out.
 - Appointment history.
 
-Booking status:
+**Booking status:**
 
 - Pending.
 - Confirmed.
@@ -611,7 +652,7 @@ Booking status:
 - Cancelled.
 - No Show.
 
-6.3. Grooming Management
+### 6.3. Grooming Management
 
 - Grooming booking.
 - Groomer assignment.
@@ -629,7 +670,7 @@ Booking status:
 - Grooming report.
 - Grooming history.
 
-6.4. Veterinary Management
+### 6.4. Veterinary Management
 
 - Patient registration.
 - Visit management.
@@ -648,9 +689,9 @@ Booking status:
 - Attending veterinarian.
 - Medical history.
 
-Data medis harus dilindungi dengan kontrol akses khusus dan audit perubahan.
+> Data medis harus dilindungi dengan kontrol akses khusus dan audit perubahan.
 
-6.5. Boarding Management
+### 6.5. Boarding Management
 
 - Boarding reservation.
 - Room management.
@@ -670,9 +711,9 @@ Data medis harus dilindungi dengan kontrol akses khusus dan audit perubahan.
 
 ---
 
-7. Staff & Human Resource Management
+## 7. Staff & Human Resource Management
 
-7.1. Staff Management
+### 7.1. Staff Management
 
 - Staff profiles.
 - Employment information.
@@ -685,7 +726,7 @@ Data medis harus dilindungi dengan kontrol akses khusus dan audit perubahan.
 - Staff account.
 - Staff permissions.
 
-7.2. Scheduling Management
+### 7.2. Scheduling Management
 
 - Shift management.
 - Work calendar.
@@ -698,7 +739,7 @@ Data medis harus dilindungi dengan kontrol akses khusus dan audit perubahan.
 - Groomer schedules.
 - Boarding schedules.
 
-7.3. Performance Management
+### 7.3. Performance Management
 
 - Service completion.
 - Staff productivity.
@@ -707,7 +748,7 @@ Data medis harus dilindungi dengan kontrol akses khusus dan audit perubahan.
 - Performance history.
 - Workload analytics.
 
-7.4. HR Management
+### 7.4. HR Management
 
 - Employee records.
 - Employment contracts.
@@ -717,13 +758,13 @@ Data medis harus dilindungi dengan kontrol akses khusus dan audit perubahan.
 - Payroll records.
 - Payroll summaries.
 
-Payroll harus mendukung pengaturan hak akses khusus dan tidak otomatis mencakup seluruh kewajiban perpajakan atau ketenagakerjaan tanpa konfigurasi yang sesuai.
+> Payroll harus mendukung pengaturan hak akses khusus dan tidak otomatis mencakup seluruh kewajiban perpajakan atau ketenagakerjaan tanpa konfigurasi yang sesuai.
 
 ---
 
-8. Supplier & Procurement Management
+## 8. Supplier & Procurement Management
 
-8.1. Supplier Management
+### 8.1. Supplier Management
 
 - Supplier profiles.
 - Supplier contacts.
@@ -735,7 +776,7 @@ Payroll harus mendukung pengaturan hak akses khusus dan tidak otomatis mencakup 
 - Supplier performance.
 - Supplier transaction history.
 
-8.2. Procurement Management
+### 8.2. Procurement Management
 
 - Purchase requests.
 - Purchase approvals.
@@ -748,15 +789,17 @@ Payroll harus mendukung pengaturan hak akses khusus dan tidak otomatis mencakup 
 - Supplier payments.
 - Procurement reports.
 
-8.3. Procurement Workflow
+### 8.3. Procurement Workflow
 
-Purchase Request → Approval → Purchase Order → Supplier → Goods Receiving → Inventory Update → Supplier Invoice → Payment.
+```
+Purchase Request → Approval → Purchase Order → Supplier → Goods Receiving → Inventory Update → Supplier Invoice → Payment
+```
 
 ---
 
-9. Finance Management
+## 9. Finance Management
 
-9.1. Financial Management
+### 9.1. Financial Management
 
 - Revenue management.
 - Expense management.
@@ -772,7 +815,7 @@ Purchase Request → Approval → Purchase Order → Supplier → Goods Receivin
 - Financial attachments.
 - Financial reports.
 
-9.2. Revenue Management
+### 9.2. Revenue Management
 
 Pendapatan dapat dikelompokkan berdasarkan:
 
@@ -782,7 +825,7 @@ Pendapatan dapat dikelompokkan berdasarkan:
 - Boarding services.
 - Other services.
 
-9.3. Expense Management
+### 9.3. Expense Management
 
 - Operational expenses.
 - Utilities.
@@ -793,7 +836,7 @@ Pendapatan dapat dikelompokkan berdasarkan:
 - Maintenance expenses.
 - Other expenses.
 
-9.4. Financial Reporting
+### 9.4. Financial Reporting
 
 - Daily revenue.
 - Monthly revenue.
@@ -806,7 +849,7 @@ Pendapatan dapat dikelompokkan berdasarkan:
 
 ---
 
-10. Accounting Management
+## 10. Accounting Management
 
 Modul akuntansi menggunakan pendekatan double-entry bookkeeping.
 
@@ -826,13 +869,13 @@ Fitur:
 - Financial adjustments.
 - Audit trail.
 
-Setiap jurnal harus menjaga prinsip debit dan kredit seimbang.
+> Setiap jurnal harus menjaga prinsip debit dan kredit seimbang.
 
-Transaksi keuangan yang sudah diposting tidak boleh dihapus secara langsung. Koreksi dilakukan melalui mekanisme reversal atau adjustment yang tercatat.
+> Transaksi keuangan yang sudah diposting tidak boleh dihapus secara langsung. Koreksi dilakukan melalui mekanisme reversal atau adjustment yang tercatat.
 
 ---
 
-11. Customer Relationship Management (CRM)
+## 11. Customer Relationship Management (CRM)
 
 Fitur:
 
@@ -849,7 +892,7 @@ Fitur:
 - Customer follow-up.
 - Customer support.
 
-Segmentasi:
+**Segmentasi:**
 
 - New Customers.
 - Active Customers.
@@ -861,9 +904,9 @@ Segmentasi:
 
 ---
 
-12. Marketing & Loyalty Management
+## 12. Marketing & Loyalty Management
 
-12.1. Marketing
+### 12.1. Marketing
 
 - Campaign management.
 - Promotion management.
@@ -879,7 +922,7 @@ Segmentasi:
 - Abandoned cart campaigns.
 - Marketing analytics.
 
-12.2. Loyalty
+### 12.2. Loyalty
 
 - Membership plans.
 - Membership tiers.
@@ -891,11 +934,11 @@ Segmentasi:
 - Member benefits.
 - Membership history.
 
-Seluruh promosi harus mendukung pengaturan masa berlaku, kuota, batas penggunaan, dan syarat transaksi.
+> Seluruh promosi harus mendukung pengaturan masa berlaku, kuota, batas penggunaan, dan syarat transaksi.
 
 ---
 
-13. Review & Feedback Management
+## 13. Review & Feedback Management
 
 - Product reviews.
 - Service reviews.
@@ -906,20 +949,20 @@ Seluruh promosi harus mendukung pengaturan masa berlaku, kuota, batas penggunaan
 - Complaint management.
 - Customer satisfaction reports.
 
-Review dapat dikaitkan dengan transaksi atau layanan yang benar-benar dilakukan untuk meningkatkan validitas ulasan.
+> Review dapat dikaitkan dengan transaksi atau layanan yang benar-benar dilakukan untuk meningkatkan validitas ulasan.
 
 ---
 
-14. Notification & Automation Engine
+## 14. Notification & Automation Engine
 
-14.1. Notification Channels
+### 14.1. Notification Channels
 
 - In-app notifications.
 - Email notifications.
 - WhatsApp integration.
 - Push notifications.
 
-14.2. Automated Notifications
+### 14.2. Automated Notifications
 
 - Registration confirmation.
 - Email verification.
@@ -935,7 +978,7 @@ Review dapat dikaitkan dengan transaksi atau layanan yang benar-benar dilakukan 
 - Expiration alerts.
 - Membership updates.
 
-14.3. Automation Engine
+### 14.3. Automation Engine
 
 - Event-based automation.
 - Scheduled automation.
@@ -946,15 +989,15 @@ Review dapat dikaitkan dengan transaksi atau layanan yang benar-benar dilakukan 
 - Job execution history.
 - Automation logs.
 
-Contoh workflow:
+**Contoh workflow:**
 
 Ketika vaksinasi mendekati jadwal berikutnya, sistem membuat reminder dan mengirimkan notifikasi berdasarkan preferensi komunikasi pelanggan.
 
 ---
 
-15. Business Intelligence & Analytics
+## 15. Business Intelligence & Analytics
 
-15.1. Sales Analytics
+### 15.1. Sales Analytics
 
 - Gross sales.
 - Net sales.
@@ -967,7 +1010,7 @@ Ketika vaksinasi mendekati jadwal berikutnya, sistem membuat reminder dan mengir
 - Sales comparison.
 - Sales by branch.
 
-15.2. Pet Care Analytics
+### 15.2. Pet Care Analytics
 
 - Total appointments.
 - Completed appointments.
@@ -978,7 +1021,7 @@ Ketika vaksinasi mendekati jadwal berikutnya, sistem membuat reminder dan mengir
 - Room utilization.
 - Average service duration.
 
-15.3. Customer Analytics
+### 15.3. Customer Analytics
 
 - Total customers.
 - New customers.
@@ -989,7 +1032,7 @@ Ketika vaksinasi mendekati jadwal berikutnya, sistem membuat reminder dan mengir
 - Customer acquisition.
 - Customer segmentation.
 
-15.4. Inventory Analytics
+### 15.4. Inventory Analytics
 
 - Inventory valuation.
 - Low stock.
@@ -999,7 +1042,7 @@ Ketika vaksinasi mendekati jadwal berikutnya, sistem membuat reminder dan mengir
 - Inventory turnover.
 - Stock adjustment reports.
 
-15.5. Financial Analytics
+### 15.5. Financial Analytics
 
 - Revenue.
 - Expenses.
@@ -1012,7 +1055,7 @@ Ketika vaksinasi mendekati jadwal berikutnya, sistem membuat reminder dan mengir
 
 ---
 
-16. Multi-Branch Management
+## 16. Multi-Branch Management
 
 PETORA dirancang mendukung pengelolaan beberapa cabang bisnis.
 
@@ -1032,13 +1075,13 @@ Fitur:
 - Inter-branch stock transfers.
 - Consolidated reporting.
 
-Data harus memiliki batas organisasi yang jelas untuk mencegah akses silang antarorganisasi.
+> Data harus memiliki batas organisasi yang jelas untuk mencegah akses silang antarorganisasi.
 
 ---
 
-17. System Administration
+## 17. System Administration
 
-17.1. General Settings
+### 17.1. General Settings
 
 - Business profile.
 - Company logo.
@@ -1051,7 +1094,7 @@ Data harus memiliki batas organisasi yang jelas untuk mencegah akses silang anta
 - Language.
 - Tax settings.
 
-17.2. Operational Settings
+### 17.2. Operational Settings
 
 - Booking configuration.
 - Cancellation policies.
@@ -1062,7 +1105,7 @@ Data harus memiliki batas organisasi yang jelas untuk mencegah akses silang anta
 - Invoice settings.
 - Shipping settings.
 
-17.3. Security Settings
+### 17.3. Security Settings
 
 - User management.
 - Role management.
@@ -1073,7 +1116,7 @@ Data harus memiliki batas organisasi yang jelas untuk mencegah akses silang anta
 - Account security.
 - Access policies.
 
-17.4. Integration Settings
+### 17.4. Integration Settings
 
 - Email provider.
 - WhatsApp provider.
@@ -1083,7 +1126,7 @@ Data harus memiliki batas organisasi yang jelas untuk mencegah akses silang anta
 - Analytics integration.
 - External API integrations.
 
-17.5. Platform Maintenance
+### 17.5. Platform Maintenance
 
 - System health.
 - Background job monitoring.
@@ -1095,48 +1138,50 @@ Data harus memiliki batas organisasi yang jelas untuk mencegah akses silang anta
 
 ---
 
-18. Technology Stack
+## 18. Technology Stack
 
-Technology| Responsibility
-Next.js 16| Full-stack web framework
-React| UI library
-TypeScript| Type-safe development
-Tailwind CSS| Styling
-shadcn/ui| UI component system
-Drizzle ORM| Database ORM
-PostgreSQL| Relational database
-Better Auth| Authentication
-Zod| Data validation
-React Hook Form| Form management
-TanStack Table| Data tables
-Recharts| Analytics visualization
-date-fns| Date utilities
-Zustand| Client-side state
-Lucide React| Icon system
+| Technology | Responsibility |
+|---|---|
+| Next.js 16 | Full-stack web framework |
+| React | UI library |
+| TypeScript | Type-safe development |
+| Tailwind CSS | Styling |
+| shadcn/ui | UI component system |
+| Drizzle ORM | Database ORM |
+| PostgreSQL | Relational database |
+| Better Auth | Authentication |
+| Zod | Data validation |
+| React Hook Form | Form management |
+| TanStack Table | Data tables |
+| Recharts | Analytics visualization |
+| date-fns | Date utilities |
+| Zustand | Client-side state |
+| Lucide React | Icon system |
 
-18.1. Supporting Infrastructure
+### 18.1. Supporting Infrastructure
 
-Technology| Purpose
-S3-compatible storage| File storage
-Resend| Email delivery
-Redis| Caching and job coordination
-Background worker| Scheduled and asynchronous jobs
-Payment Gateway| Online payments
-Shipping API| Delivery integration
-WhatsApp Business API| Customer notifications
-Sentry| Error monitoring
-Vitest| Unit and integration testing
-Playwright| End-to-end testing
+| Technology | Purpose |
+|---|---|
+| S3-compatible storage | File storage |
+| Resend | Email delivery |
+| Redis | Caching and job coordination |
+| Background worker | Scheduled and asynchronous jobs |
+| Payment Gateway | Online payments |
+| Shipping API | Delivery integration |
+| WhatsApp Business API | Customer notifications |
+| Sentry | Error monitoring |
+| Vitest | Unit and integration testing |
+| Playwright | End-to-end testing |
 
-Supporting infrastructure diintegrasikan sesuai kebutuhan deployment dan provider yang dipilih.
+> Supporting infrastructure diintegrasikan sesuai kebutuhan deployment dan provider yang dipilih.
 
 ---
 
-19. System Architecture
+## 19. System Architecture
 
 PETORA menggunakan pendekatan Modular Monolith dengan domain boundaries yang jelas.
 
-Prinsip:
+**Prinsip:**
 
 - Single repository.
 - Single primary application.
@@ -1149,23 +1194,23 @@ Prinsip:
 - Background job processing.
 - Auditable business operations.
 
-19.1. Application Layers
+### 19.1. Application Layers
 
-Presentation Layer:
+**Presentation Layer:**
 
 - Next.js App Router.
 - React Server Components.
 - Client Components.
 - shadcn/ui.
 
-Application Layer:
+**Application Layer:**
 
 - Server Actions.
 - Route Handlers.
 - Application Services.
 - Business Workflows.
 
-Domain Layer:
+**Domain Layer:**
 
 - Customer Domain.
 - Pet Domain.
@@ -1175,7 +1220,7 @@ Domain Layer:
 - Finance Domain.
 - Inventory Domain.
 
-Infrastructure Layer:
+**Infrastructure Layer:**
 
 - Drizzle ORM.
 - PostgreSQL.
@@ -1184,16 +1229,19 @@ Infrastructure Layer:
 - Notification Providers.
 - Background Jobs.
 
-19.2. Data Flow
+### 19.2. Data Flow
 
-Customer Interface → Server Action / Route Handler → Authentication → Authorization → Validation → Business Service → Drizzle ORM → PostgreSQL.
+```
+Customer Interface → Server Action / Route Handler → Authentication → Authorization → Validation → Business Service → Drizzle ORM → PostgreSQL
+```
 
-Semua operasi penting harus melewati validasi dan otorisasi server.
+> Semua operasi penting harus melewati validasi dan otorisasi server.
 
 ---
 
-20. Repository Structure
+## 20. Repository Structure
 
+```
 petora-indonesia/
 │
 ├── public/
@@ -1346,233 +1394,234 @@ petora-indonesia/
 ├── package.json
 ├── tsconfig.json
 └── README.md
+```
 
-Setiap modul dapat memiliki subdirektori "components/", "schemas/", "actions/", "queries/", "services/", "types/", dan "index.ts" sesuai kebutuhan.
+> Setiap modul dapat memiliki subdirektori `components/`, `schemas/`, `actions/`, `queries/`, `services/`, `types/`, dan `index.ts` sesuai kebutuhan.
 
 ---
 
-21. Database Architecture
+## 21. Database Architecture
 
 Database menggunakan PostgreSQL dengan Drizzle ORM.
 
-21.1. Authentication & Authorization
+### 21.1. Authentication & Authorization
 
-- user
-- session
-- account
-- verification
-- roles
-- permissions
-- role_permissions
-- user_roles
-- organizations
-- organization_members
-- branches
-- branch_members
+- `user`
+- `session`
+- `account`
+- `verification`
+- `roles`
+- `permissions`
+- `role_permissions`
+- `user_roles`
+- `organizations`
+- `organization_members`
+- `branches`
+- `branch_members`
 
 Tabel autentikasi mengikuti schema yang dihasilkan dan diperlukan oleh Better Auth. Tabel tambahan digunakan untuk kebutuhan organisasi dan otorisasi bisnis.
 
-21.2. Customer Domain
+### 21.2. Customer Domain
 
-- customer_profiles
-- customer_addresses
-- customer_contacts
-- customer_preferences
-- customer_tags
-- customer_notes
-- customer_segments
+- `customer_profiles`
+- `customer_addresses`
+- `customer_contacts`
+- `customer_preferences`
+- `customer_tags`
+- `customer_notes`
+- `customer_segments`
 
-21.3. Pet Domain
+### 21.3. Pet Domain
 
-- pets
-- pet_species
-- pet_breeds
-- pet_weights
-- pet_health_profiles
-- pet_allergies
-- pet_medications
-- pet_documents
-- pet_photos
-- pet_identifiers
+- `pets`
+- `pet_species`
+- `pet_breeds`
+- `pet_weights`
+- `pet_health_profiles`
+- `pet_allergies`
+- `pet_medications`
+- `pet_documents`
+- `pet_photos`
+- `pet_identifiers`
 
-21.4. Medical Domain
+### 21.4. Medical Domain
 
-- medical_records
-- medical_diagnoses
-- medical_treatments
-- vital_signs
-- prescriptions
-- prescription_items
-- vaccinations
-- vaccination_types
-- laboratory_requests
-- laboratory_results
-- medical_attachments
-- health_followups
+- `medical_records`
+- `medical_diagnoses`
+- `medical_treatments`
+- `vital_signs`
+- `prescriptions`
+- `prescription_items`
+- `vaccinations`
+- `vaccination_types`
+- `laboratory_requests`
+- `laboratory_results`
+- `medical_attachments`
+- `health_followups`
 
-21.5. Grooming & Boarding Domain
+### 21.5. Grooming & Boarding Domain
 
-- grooming_records
-- grooming_checklists
-- grooming_photos
-- grooming_products
-- boarding_rooms
-- boarding_reservations
-- boarding_stays
-- boarding_logs
-- boarding_feeding_schedules
+- `grooming_records`
+- `grooming_checklists`
+- `grooming_photos`
+- `grooming_products`
+- `boarding_rooms`
+- `boarding_reservations`
+- `boarding_stays`
+- `boarding_logs`
+- `boarding_feeding_schedules`
 
-21.6. Commerce Domain
+### 21.6. Commerce Domain
 
-- products
-- product_categories
-- product_brands
-- product_variants
-- product_images
-- product_attributes
-- carts
-- cart_items
-- wishlists
-- wishlist_items
-- orders
-- order_items
-- order_status_history
-- returns
-- return_items
+- `products`
+- `product_categories`
+- `product_brands`
+- `product_variants`
+- `product_images`
+- `product_attributes`
+- `carts`
+- `cart_items`
+- `wishlists`
+- `wishlist_items`
+- `orders`
+- `order_items`
+- `order_status_history`
+- `returns`
+- `return_items`
 
-21.7. Inventory & Warehouse Domain
+### 21.7. Inventory & Warehouse Domain
 
-- warehouses
-- warehouse_locations
-- inventory
-- inventory_batches
-- stock_movements
-- stock_adjustments
-- stock_transfers
-- stock_transfer_items
-- stock_reservations
-- stock_counts
-- stock_count_items
+- `warehouses`
+- `warehouse_locations`
+- `inventory`
+- `inventory_batches`
+- `stock_movements`
+- `stock_adjustments`
+- `stock_transfers`
+- `stock_transfer_items`
+- `stock_reservations`
+- `stock_counts`
+- `stock_count_items`
 
-21.8. Pet Care Domain
+### 21.8. Pet Care Domain
 
-- services
-- service_categories
-- service_packages
-- service_addons
-- appointments
-- appointment_services
-- appointment_staff
-- appointment_status_history
-- service_records
-- service_feedback
+- `services`
+- `service_categories`
+- `service_packages`
+- `service_addons`
+- `appointments`
+- `appointment_services`
+- `appointment_staff`
+- `appointment_status_history`
+- `service_records`
+- `service_feedback`
 
-21.9. Payment & Shipping Domain
+### 21.9. Payment & Shipping Domain
 
-- payments
-- payment_transactions
-- payment_refunds
-- payment_webhook_events
-- shipments
-- shipment_tracking
-- shipping_methods
-- shipping_zones
+- `payments`
+- `payment_transactions`
+- `payment_refunds`
+- `payment_webhook_events`
+- `shipments`
+- `shipment_tracking`
+- `shipping_methods`
+- `shipping_zones`
 
-21.10. POS Domain
+### 21.10. POS Domain
 
-- pos_sessions
-- pos_transactions
-- pos_transaction_items
-- pos_payments
-- cash_drawers
-- cash_movements
+- `pos_sessions`
+- `pos_transactions`
+- `pos_transaction_items`
+- `pos_payments`
+- `cash_drawers`
+- `cash_movements`
 
-21.11. Supplier & Procurement Domain
+### 21.11. Supplier & Procurement Domain
 
-- suppliers
-- supplier_products
-- purchase_requests
-- purchase_request_items
-- purchase_orders
-- purchase_order_items
-- goods_receipts
-- goods_receipt_items
-- supplier_invoices
-- supplier_payments
-- purchase_returns
+- `suppliers`
+- `supplier_products`
+- `purchase_requests`
+- `purchase_request_items`
+- `purchase_orders`
+- `purchase_order_items`
+- `goods_receipts`
+- `goods_receipt_items`
+- `supplier_invoices`
+- `supplier_payments`
+- `purchase_returns`
 
-21.12. Staff & HR Domain
+### 21.12. Staff & HR Domain
 
-- staff_profiles
-- staff_departments
-- staff_positions
-- staff_skills
-- staff_certifications
-- staff_shifts
-- staff_attendance
-- staff_leaves
-- staff_documents
-- payroll_records
+- `staff_profiles`
+- `staff_departments`
+- `staff_positions`
+- `staff_skills`
+- `staff_certifications`
+- `staff_shifts`
+- `staff_attendance`
+- `staff_leaves`
+- `staff_documents`
+- `payroll_records`
 
-21.13. Finance & Accounting Domain
+### 21.13. Finance & Accounting Domain
 
-- expense_categories
-- expenses
-- financial_accounts
-- cash_transactions
-- accounts
-- journal_entries
-- journal_entry_lines
-- accounting_periods
-- financial_adjustments
+- `expense_categories`
+- `expenses`
+- `financial_accounts`
+- `cash_transactions`
+- `accounts`
+- `journal_entries`
+- `journal_entry_lines`
+- `accounting_periods`
+- `financial_adjustments`
 
-21.14. CRM & Loyalty Domain
+### 21.14. CRM & Loyalty Domain
 
-- loyalty_accounts
-- loyalty_transactions
-- membership_plans
-- membership_tiers
-- customer_memberships
-- reward_catalog
-- reward_redemptions
-- referrals
-- customer_interactions
+- `loyalty_accounts`
+- `loyalty_transactions`
+- `membership_plans`
+- `membership_tiers`
+- `customer_memberships`
+- `reward_catalog`
+- `reward_redemptions`
+- `referrals`
+- `customer_interactions`
 
-21.15. Marketing Domain
+### 21.15. Marketing Domain
 
-- campaigns
-- promotions
-- coupons
-- coupon_redemptions
-- marketing_templates
-- campaign_recipients
+- `campaigns`
+- `promotions`
+- `coupons`
+- `coupon_redemptions`
+- `marketing_templates`
+- `campaign_recipients`
 
-21.16. Notification & Automation Domain
+### 21.16. Notification & Automation Domain
 
-- notifications
-- notification_preferences
-- notification_templates
-- automation_rules
-- automation_executions
-- scheduled_jobs
-- job_execution_logs
+- `notifications`
+- `notification_preferences`
+- `notification_templates`
+- `automation_rules`
+- `automation_executions`
+- `scheduled_jobs`
+- `job_execution_logs`
 
-21.17. Administration & Audit Domain
+### 21.17. Administration & Audit Domain
 
-- audit_logs
-- system_settings
-- branch_settings
-- integration_settings
-- login_history
-- file_metadata
+- `audit_logs`
+- `system_settings`
+- `branch_settings`
+- `integration_settings`
+- `login_history`
+- `file_metadata`
 
-Database Standards
+### Database Standards
 
 - Primary key menggunakan identifier yang konsisten.
 - Foreign key diterapkan pada seluruh relasi yang relevan.
 - Unique constraints diterapkan untuk identitas bisnis yang harus unik.
 - Index digunakan pada kolom pencarian dan relasi.
-- Monetary values menggunakan tipe numeric/decimal, bukan floating point.
+- Monetary values menggunakan tipe `numeric`/`decimal`, bukan floating point.
 - Timestamp disimpan secara konsisten dan ditampilkan sesuai timezone.
 - Transaksi stok dan keuangan harus bersifat auditable.
 - Penghapusan data menggunakan kebijakan yang mempertahankan integritas riwayat.
@@ -1580,42 +1629,55 @@ Database Standards
 
 ---
 
-22. Business Workflow Integration
+## 22. Business Workflow Integration
 
 Seluruh domain harus saling terhubung.
 
-22.1. Customer to Pet Health
+### 22.1. Customer to Pet Health
 
-Customer Registration → Pet Registration → Pet Profile → Health Monitoring → Medical Records → Health Timeline → Customer Notification.
+```
+Customer Registration → Pet Registration → Pet Profile → Health Monitoring → Medical Records → Health Timeline → Customer Notification
+```
 
-22.2. Booking to Pet Care
+### 22.2. Booking to Pet Care
 
-Service Selection → Pet Selection → Schedule Selection → Appointment → Staff Assignment → Check-in → Service Execution → Service Record → Payment → Pet History Update.
+```
+Service Selection → Pet Selection → Schedule Selection → Appointment → Staff Assignment → Check-in → Service Execution → Service Record → Payment → Pet History Update
+```
 
-22.3. Product Commerce
+### 22.3. Product Commerce
 
-Product Catalog → Cart → Checkout → Payment → Order Processing → Inventory Deduction → Shipping → Order Completion.
+```
+Product Catalog → Cart → Checkout → Payment → Order Processing → Inventory Deduction → Shipping → Order Completion
+```
 
-22.4. POS Commerce
+### 22.4. POS Commerce
 
-Product Scanning → Cart → Discount → Payment → POS Transaction → Inventory Deduction → Receipt → Cash Reconciliation.
+```
+Product Scanning → Cart → Discount → Payment → POS Transaction → Inventory Deduction → Receipt → Cash Reconciliation
+```
 
-22.5. Procurement
+### 22.5. Procurement
 
-Stock Alert → Purchase Request → Approval → Purchase Order → Goods Receiving → Inventory Update → Supplier Invoice → Payment.
+```
+Stock Alert → Purchase Request → Approval → Purchase Order → Goods Receiving → Inventory Update → Supplier Invoice → Payment
+```
 
-22.6. Finance Integration
+### 22.6. Finance Integration
 
-Commerce Transaction / Service Transaction / Procurement Transaction → Financial Event → Journal Processing → General Ledger → Financial Reports.
+```
+Commerce Transaction / Service Transaction / Procurement Transaction → Financial Event → Journal Processing → General Ledger → Financial Reports
+```
 
-Semua proses yang memengaruhi stok, pembayaran, dan jurnal keuangan harus memiliki mekanisme konsistensi data dan idempotensi untuk mencegah transaksi ganda.
+> Semua proses yang memengaruhi stok, pembayaran, dan jurnal keuangan harus memiliki mekanisme konsistensi data dan idempotensi untuk mencegah transaksi ganda.
 
 ---
 
-23. Environment Configuration
+## 23. Environment Configuration
 
-Buat file ".env" berdasarkan ".env.example".
+Buat file `.env` berdasarkan `.env.example`.
 
+```dotenv
 # Application
 NODE_ENV=development
 NEXT_PUBLIC_APP_URL=http://localhost:3000
@@ -1654,14 +1716,15 @@ SHIPPING_API_KEY=
 
 # Observability
 SENTRY_DSN=
+```
 
-Konfigurasi aktual harus mengikuti provider dan adapter yang digunakan. Semua secret harus disimpan dalam secret manager atau environment variables yang aman.
+> Konfigurasi aktual harus mengikuti provider dan adapter yang digunakan. Semua secret harus disimpan dalam secret manager atau environment variables yang aman.
 
 ---
 
-24. Installation & Development
+## 24. Installation & Development
 
-Requirements
+### Requirements
 
 - Node.js LTS yang kompatibel dengan Next.js 16.
 - pnpm.
@@ -1669,36 +1732,45 @@ Requirements
 - Redis untuk background job dan caching jika digunakan.
 - Git.
 
-Clone Repository
+### Clone Repository
 
+```bash
 git clone <repository-url>
 cd petora-indonesia
+```
 
-Install Dependencies
+### Install Dependencies
 
+```bash
 pnpm install
+```
 
-Setup Environment
+### Setup Environment
 
+```bash
 cp .env.example .env
+```
 
 Isi konfigurasi database, autentikasi, dan integrasi.
 
-Database Migration
+### Database Migration
 
+```bash
 pnpm drizzle-kit generate
 pnpm drizzle-kit migrate
+```
 
-Run Development Server
+### Run Development Server
 
+```bash
 pnpm dev
+```
 
-Akses:
+Akses: [http://localhost:3000](http://localhost:3000)
 
-http://localhost:3000
+### Additional Commands
 
-Additional Commands
-
+```bash
 # Development
 pnpm dev
 
@@ -1722,16 +1794,17 @@ pnpm drizzle-kit migrate
 
 # Inspect database
 pnpm drizzle-kit studio
+```
 
-Perintah tambahan harus disesuaikan dengan scripts yang benar-benar didefinisikan di "package.json".
+> Perintah tambahan harus disesuaikan dengan scripts yang benar-benar didefinisikan di `package.json`.
 
 ---
 
-25. Security Architecture
+## 25. Security Architecture
 
 Keamanan merupakan bagian fundamental PETORA.
 
-Authentication
+### Authentication
 
 - Better Auth.
 - Secure session management.
@@ -1741,7 +1814,7 @@ Authentication
 - Secure cookie configuration.
 - Optional two-factor authentication.
 
-Authorization
+### Authorization
 
 - Role-Based Access Control.
 - Permission-based access.
@@ -1751,7 +1824,7 @@ Authorization
 - Medical record access policies.
 - Financial permission policies.
 
-Data Protection
+### Data Protection
 
 - Server-side validation.
 - Secure file uploads.
@@ -1763,7 +1836,7 @@ Data Protection
 - Audit logging.
 - Database backup.
 
-Financial Security
+### Financial Security
 
 - Payment webhook signature verification.
 - Idempotency keys.
@@ -1772,7 +1845,7 @@ Financial Security
 - Cash reconciliation.
 - Immutable posted financial records.
 
-Medical Data Security
+### Medical Data Security
 
 - Authorized medical access.
 - Medical record audit trail.
@@ -1783,19 +1856,20 @@ Medical Data Security
 
 ---
 
-26. Testing Strategy
+## 26. Testing Strategy
 
 Pengujian dilakukan pada seluruh domain.
 
-Testing| Tools| Tujuan
-Unit Testing| Vitest| Business logic
-Integration Testing| Vitest| Database dan integrasi
-Component Testing| Testing Library| UI behavior
-E2E Testing| Playwright| User workflows
-Security Testing| Automated & manual| Access control
-Performance Testing| Load testing tools| System performance
+| Testing | Tools | Tujuan |
+|---|---|---|
+| Unit Testing | Vitest | Business logic |
+| Integration Testing | Vitest | Database dan integrasi |
+| Component Testing | Testing Library | UI behavior |
+| E2E Testing | Playwright | User workflows |
+| Security Testing | Automated & manual | Access control |
+| Performance Testing | Load testing tools | System performance |
 
-Critical Test Scenarios
+### Critical Test Scenarios
 
 - Authentication.
 - RBAC.
@@ -1815,32 +1889,33 @@ Critical Test Scenarios
 
 ---
 
-27. Production Deployment
+## 27. Production Deployment
 
 PETORA dirancang untuk deployment production dengan pemisahan environment.
 
-Environments
+### Environments
 
 - Development.
 - Testing.
 - Staging.
 - Production.
 
-Infrastructure
+### Infrastructure
 
-Component| Purpose
-Next.js Hosting| Application runtime
-PostgreSQL| Primary database
-Redis| Cache and job coordination
-Object Storage| Images and documents
-Background Workers| Scheduled processing
-Email Provider| Email notifications
-Payment Gateway| Financial transactions
-WhatsApp Provider| Customer communication
-Monitoring| Application health
-Backup System| Data recovery
+| Component | Purpose |
+|---|---|
+| Next.js Hosting | Application runtime |
+| PostgreSQL | Primary database |
+| Redis | Cache and job coordination |
+| Object Storage | Images and documents |
+| Background Workers | Scheduled processing |
+| Email Provider | Email notifications |
+| Payment Gateway | Financial transactions |
+| WhatsApp Provider | Customer communication |
+| Monitoring | Application health |
+| Backup System | Data recovery |
 
-Production Requirements
+### Production Requirements
 
 - HTTPS.
 - Secure environment variables.
@@ -1858,13 +1933,13 @@ Production Requirements
 
 ---
 
-28. Development Standards
+## 28. Development Standards
 
-TypeScript
+### TypeScript
 
-Gunakan strict mode dan hindari penggunaan "any" tanpa alasan teknis.
+Gunakan strict mode dan hindari penggunaan `any` tanpa alasan teknis.
 
-Components
+### Components
 
 - Server Components sebagai default.
 - Client Components hanya untuk interaksi yang diperlukan.
@@ -1873,7 +1948,7 @@ Components
 - Responsive layouts.
 - Accessible interfaces.
 
-Backend
+### Backend
 
 - Business logic berada dalam service layer.
 - Query database dipisahkan dari UI.
@@ -1882,34 +1957,36 @@ Backend
 - Otorisasi dijalankan pada server.
 - Hindari ketergantungan antar-modul yang tidak diperlukan.
 
-Database
+### Database
 
 - Gunakan Drizzle ORM.
 - Gunakan migration.
 - Terapkan foreign key.
 - Terapkan index.
 - Terapkan database constraints.
-- Gunakan numeric untuk nilai uang.
+- Gunakan `numeric` untuk nilai uang.
 - Terapkan audit trail pada operasi penting.
 
-Naming Convention
+### Naming Convention
 
-Element| Convention
-Folder| kebab-case
-React Component| PascalCase
-Function| camelCase
-Variable| camelCase
-Constant| UPPER_SNAKE_CASE
-Database table| snake_case
-Database column| snake_case
-TypeScript type| PascalCase
+| Element | Convention |
+|---|---|
+| Folder | kebab-case |
+| React Component | PascalCase |
+| Function | camelCase |
+| Variable | camelCase |
+| Constant | UPPER_SNAKE_CASE |
+| Database table | snake_case |
+| Database column | snake_case |
+| TypeScript type | PascalCase |
 
 ---
 
-29. Documentation Structure
+## 29. Documentation Structure
 
 Dokumentasi teknis dipisahkan agar README utama tetap menjadi pusat informasi proyek.
 
+```
 docs/
 ├── ARCHITECTURE.md
 ├── DATABASE.md
@@ -1943,14 +2020,15 @@ docs/
 ├── SECURITY.md
 ├── TESTING.md
 └── DEPLOYMENT.md
+```
 
 ---
 
-30. Product Completion Standards
+## 30. Product Completion Standards
 
 PETORA dikembangkan dengan cakupan fitur lengkap. Setiap domain harus memenuhi standar implementasi sebelum dinyatakan selesai.
 
-Standar penyelesaian modul:
+**Standar penyelesaian modul:**
 
 1. Database schema tersedia.
 2. Relasi database telah ditentukan.
@@ -1965,85 +2043,90 @@ Standar penyelesaian modul:
 11. E2E tests untuk alur bisnis kritis tersedia.
 12. Dokumentasi teknis diperbarui.
 
-Status fitur harus mencerminkan kondisi implementasi sebenarnya, bukan hanya keberadaan desain atau halaman.
+> Status fitur harus mencerminkan kondisi implementasi sebenarnya, bukan hanya keberadaan desain atau halaman.
 
 ---
 
-31. Product Scope
+## 31. Product Scope
 
 PETORA bukan aplikasi dengan cakupan terbatas pada transaksi dan booking.
 
 Seluruh domain berikut merupakan bagian dari cakupan produk:
 
-No.| Domain| Status Cakupan
-1| Authentication & Authorization| Included
-2| Organization Management| Included
-3| Multi-Branch Management| Included
-4| Customer Management| Included
-5| Pet Management| Included
-6| Digital Pet Identity| Included
-7| Pet Health Dashboard| Included
-8| Medical Records| Included
-9| Vaccination Management| Included
-10| Medication Management| Included
-11| Petshop Commerce| Included
-12| Product Management| Included
-13| Inventory Management| Included
-14| Warehouse Management| Included
-15| Point of Sale| Included
-16| Order Management| Included
-17| Payment Management| Included
-18| Shipping Management| Included
-19| Subscription Commerce| Included
-20| Service Management| Included
-21| Appointment Management| Included
-22| Grooming Management| Included
-23| Veterinary Management| Included
-24| Boarding Management| Included
-25| Staff Management| Included
-26| Human Resource Management| Included
-27| Supplier Management| Included
-28| Procurement Management| Included
-29| Finance Management| Included
-30| Accounting Management| Included
-31| CRM| Included
-32| Loyalty Program| Included
-33| Marketing Management| Included
-34| Review Management| Included
-35| Notification Engine| Included
-36| Automation Engine| Included
-37| Analytics & Business Intelligence| Included
-38| System Administration| Included
-39| Audit & Security| Included
-40| Integration Management| Included
+| No. | Domain | Status Cakupan |
+|---|---|---|
+| 1 | Authentication & Authorization | Included |
+| 2 | Organization Management | Included |
+| 3 | Multi-Branch Management | Included |
+| 4 | Customer Management | Included |
+| 5 | Pet Management | Included |
+| 6 | Digital Pet Identity | Included |
+| 7 | Pet Health Dashboard | Included |
+| 8 | Medical Records | Included |
+| 9 | Vaccination Management | Included |
+| 10 | Medication Management | Included |
+| 11 | Petshop Commerce | Included |
+| 12 | Product Management | Included |
+| 13 | Inventory Management | Included |
+| 14 | Warehouse Management | Included |
+| 15 | Point of Sale | Included |
+| 16 | Order Management | Included |
+| 17 | Payment Management | Included |
+| 18 | Shipping Management | Included |
+| 19 | Subscription Commerce | Included |
+| 20 | Service Management | Included |
+| 21 | Appointment Management | Included |
+| 22 | Grooming Management | Included |
+| 23 | Veterinary Management | Included |
+| 24 | Boarding Management | Included |
+| 25 | Staff Management | Included |
+| 26 | Human Resource Management | Included |
+| 27 | Supplier Management | Included |
+| 28 | Procurement Management | Included |
+| 29 | Finance Management | Included |
+| 30 | Accounting Management | Included |
+| 31 | CRM | Included |
+| 32 | Loyalty Program | Included |
+| 33 | Marketing Management | Included |
+| 34 | Review Management | Included |
+| 35 | Notification Engine | Included |
+| 36 | Automation Engine | Included |
+| 37 | Analytics & Business Intelligence | Included |
+| 38 | System Administration | Included |
+| 39 | Audit & Security | Included |
+| 40 | Integration Management | Included |
 
-Tidak ada pembagian MVP dan fitur lanjutan dalam definisi cakupan produk ini. Seluruh domain di atas termasuk dalam spesifikasi produk PETORA. Implementasi tetap dilakukan melalui urutan dependensi teknis yang terstruktur.
+> Tidak ada pembagian MVP dan fitur lanjutan dalam definisi cakupan produk ini. Seluruh domain di atas termasuk dalam spesifikasi produk PETORA. Implementasi tetap dilakukan melalui urutan dependensi teknis yang terstruktur.
 
 ---
 
-32. Contribution Guidelines
+## 32. Contribution Guidelines
 
 Kontribusi harus mengikuti standar pengembangan proyek.
 
-Branch Naming
+### Branch Naming
 
+```
 feature/pet-health-dashboard
 feature/inventory-management
 feature/appointment-system
 fix/payment-validation
 refactor/customer-module
 docs/database-architecture
+```
 
-Commit Convention
+### Commit Convention
 
+```
 feat: add pet health dashboard
 fix: resolve appointment scheduling conflict
 refactor: improve inventory service
 docs: update database documentation
 test: add payment integration tests
 chore: update project dependencies
+```
 
-Pull Request
+### Pull Request
 
 Setiap Pull Request harus mencakup:
 
@@ -2056,7 +2139,7 @@ Setiap Pull Request harus mencakup:
 
 ---
 
-33. License
+## 33. License
 
 Lisensi proyek ditentukan oleh pemilik PETORA INDONESIA.
 
@@ -2064,17 +2147,17 @@ Penggunaan, distribusi, modifikasi, dan komersialisasi kode mengikuti lisensi re
 
 ---
 
-34. Brand Identity
+## 34. Brand Identity
 
-PETORA INDONESIA
+**PETORA INDONESIA**
 
-One Platform. Complete Pet Care Ecosystem.
+> One Platform. Complete Pet Care Ecosystem.
 
 PETORA hadir untuk mengintegrasikan kebutuhan pemilik hewan dan pengelola bisnis dalam satu ekosistem digital yang modern, terstruktur, dan berkelanjutan.
 
 Mulai dari pembelian produk, pemesanan layanan, perawatan, pemeriksaan kesehatan, hingga pemantauan perkembangan hewan, semuanya terhubung dalam satu platform.
 
-PETORA INDONESIA — Better Care, Better Business, Happier Pets.
+**PETORA INDONESIA — Better Care, Better Business, Happier Pets.**
 
 ---
 
