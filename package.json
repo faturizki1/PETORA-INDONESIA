@@ -6,7 +6,11 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "map": "tsx scripts/map-exports.ts",
+    "check:placeholder": "tsx scripts/check-placeholder.ts",
+    "check:dup": "jscpd src --pattern \"**/*.{ts,tsx}\" --threshold 0 --min-tokens 50 --min-lines 5",
+    "check:unused": "knip --include files,exports"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -41,6 +45,7 @@
     "knip": "^6.51.1",
     "playwright": "^1.65.2",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.15",
     "typescript": "^5",
     "vitest": "^5.1.2"
   },

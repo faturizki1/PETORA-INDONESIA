@@ -1,17 +1,40 @@
-<!-- BEGIN:nextjs-agent-rules -->
+# Panduan Agen PETORA
 
-## This is NOT the Next.js you know
+## Stack
+- Next.js 16 App Router, TypeScript strict, Drizzle ORM, PostgreSQL, Better Auth, Zod, shadcn/ui, Tailwind CSS.
+- Bahasa utama Indonesia; mata uang IDR; timezone Asia/Jakarta.
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+## Batasan wajib
+- Otorisasi harus diperiksa di server (Server Action atau Route Handler), bukan hanya di UI.
+- Nilai uang memakai `numeric`, tidak memakai floating point.
+- Jurnal dan transaksi yang sudah diposting tidak dihapus; koreksi memakai reversal.
+- Jangan memakai `any` tanpa komentar alasan yang spesifik.
+- Jangan menaruh `TODO`, `FIXME`, `not implemented`, stub, atau file kosong di `src/`.
+- Jangan membuat dokumen baru kecuali diminta atau ADR memang diperlukan.
+- Sebelum menambah helper, fungsi, atau komponen, cari dahulu di `src/` dan `.agents/map.md`.
 
-This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+## Urutan kerja
+1. Baca `STATUS.md`.
+2. Jalankan `pnpm map` dan baca `.agents/map.md`.
+3. Baca `SKILL.md` yang relevan di `.agents/skills/`.
+4. Baca dokumentasi Next.js 16 yang relevan di `node_modules/next/dist/docs/`.
 
-<!-- END:nextjs-agent-rules -->
+## Struktur modul
+Ikuti urutan file dan batas ekspor publik yang dijelaskan di `.agents/skills/new-module/SKILL.md`.
+Gunakan Server Action atau Route Handler untuk operasi yang memerlukan otorisasi.
 
-<!-- BEGIN:nextjs-agent-upgrade -->
+## Definisi selesai
+- Schema dan relasi tersedia; validasi Zod dan logika bisnis diterapkan.
+- Otorisasi server, UI dengan state error/loading/kosong, dan audit trail untuk operasi penting tersedia.
+- Unit dan integration test tersedia; E2E mencakup alur kritis.
+- Keputusan domain yang belum ditentukan dicatat dalam ADR sebelum implementasi.
 
-## Next.js upgrade reminders
+## Verifikasi wajib
+- `pnpm lint`
+- `pnpm exec tsc --noEmit`
+- `pnpm vitest run`
+- `pnpm check:placeholder`
+- `pnpm check:dup`
+- `pnpm check:unused`
 
-Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
-
-<!-- END:nextjs-agent-upgrade -->
+Jalankan semua pemeriksaan sebelum menyatakan modul selesai.
