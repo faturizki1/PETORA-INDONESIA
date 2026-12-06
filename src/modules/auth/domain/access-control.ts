@@ -97,6 +97,34 @@ export const permissionCatalog = [
     key: "pos:operate",
     description: "Operate a POS session and create cash transactions.",
   },
+  {
+    key: "medical-records:read",
+    description: "Read protected pet medical records.",
+  },
+  {
+    key: "medical-records:write",
+    description: "Create and draft pet medical records.",
+  },
+  {
+    key: "medical-records:finalize",
+    description: "Finalize pet medical records.",
+  },
+  {
+    key: "vaccinations:manage",
+    description: "Manage vaccination records.",
+  },
+  {
+    key: "medications:manage",
+    description: "Manage medication prescriptions.",
+  },
+  {
+    key: "grooming:manage",
+    description: "Manage grooming records and limited health notes.",
+  },
+  {
+    key: "boarding:manage",
+    description: "Manage boarding reservations and logs.",
+  },
 ] as const;
 
 export type PermissionKey = (typeof permissionCatalog)[number]["key"] | string;

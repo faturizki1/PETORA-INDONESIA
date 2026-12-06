@@ -62,6 +62,27 @@ async function hasOrganizationMembership(
   return Boolean(membership);
 }
 
+export async function hasRoleAssignment(
+  database: ReturnType<typeof getDb>,
+  userId: string,
+  scopeKey: string,
+  roleKey: string,
+): Promise<boolean> {
+  const [assignment] = await database
+    .select({ id: userRoles.id })
+    .from(userRoles)
+    .innerJoin(roles, eq(userRoles.roleId, roles.id))
+    .where(
+      and(
+        eq(userRoles.userId, userId),
+        eq(userRoles.scopeKey, scopeKey),
+        eq(roles.key, roleKey),
+      ),
+    )
+    .limit(1);
+  return Boolean(assignment);
+}
+
 export async function getAuthenticatedActor(): Promise<AuthenticatedActor> {
   const requestHeaders = await headers();
   const session = await getAuth().api.getSession({ headers: requestHeaders });

@@ -249,4 +249,44 @@ describe("server permission policy", () => {
       ),
     ).toBe(false);
   });
+
+  it("requires explicit branch grants for clinical and care operations", () => {
+    const assignments: RoleAssignment[] = [
+      { roleKey: "veterinarian", scopeKey: "branch:branch-1" },
+    ];
+    const grants: PermissionGrant[] = [
+      {
+        roleKey: "veterinarian",
+        scopeKey: "branch:branch-1",
+        permissionKey: "medical-records:write",
+      },
+      {
+        roleKey: "veterinarian",
+        scopeKey: "branch:branch-1",
+        permissionKey: "medical-records:finalize",
+      },
+      {
+        roleKey: "groomer",
+        scopeKey: "branch:branch-1",
+        permissionKey: "grooming:manage",
+      },
+    ];
+
+    expect(
+      isPermissionGranted(
+        assignments,
+        grants,
+        "medical-records:write",
+        "branch:branch-1",
+      ),
+    ).toBe(true);
+    expect(
+      isPermissionGranted(
+        assignments,
+        grants,
+        "medical-records:finalize",
+        "branch:branch-2",
+      ),
+    ).toBe(false);
+  });
 });

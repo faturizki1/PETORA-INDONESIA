@@ -50,6 +50,13 @@
       "when": 1796542239579,
       "tag": "0006_tan_scarecrow",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796543575101,
+      "tag": "0007_rare_stature",
+      "breakpoints": true
     }
   ]
 }

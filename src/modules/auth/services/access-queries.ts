@@ -14,6 +14,7 @@ import {
 } from "@/db/schema";
 import {
   getAuthenticatedActor,
+  hasRoleAssignment,
   requirePermission,
 } from "../server/authorization";
 
@@ -63,19 +64,7 @@ export async function hasPlatformRole(
   userId: string,
   roleKey: string,
 ): Promise<boolean> {
-  const [assignment] = await database
-    .select({ id: userRoles.id })
-    .from(userRoles)
-    .innerJoin(roles, eq(userRoles.roleId, roles.id))
-    .where(
-      and(
-        eq(userRoles.userId, userId),
-        eq(userRoles.scopeKey, "platform"),
-        eq(roles.key, roleKey),
-      ),
-    )
-    .limit(1);
-  return Boolean(assignment);
+  return hasRoleAssignment(database, userId, "platform", roleKey);
 }
 
 export async function getDashboardAccess() {
