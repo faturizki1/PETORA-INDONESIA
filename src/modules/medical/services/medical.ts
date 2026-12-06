@@ -1,4 +1,4 @@
-import { eq } from "drizzle-orm";
+import { and, eq } from "drizzle-orm";
 import { getDb } from "@/db";
 import {
   medicalRecords,
@@ -47,12 +47,16 @@ async function updateRecordAndAudit(
     branchId: string;
     action: string;
     metadata: Record<string, string | number | boolean | null>;
+    expectedStatus: "draft" | "finalized" | "corrected";
   },
 ) {
-  await transaction
+  const result = await transaction
     .update(medicalRecords)
     .set(input.values)
-    .where(eq(medicalRecords.id, input.recordId));
+    .where(and(eq(medicalRecords.id, input.recordId), eq(medicalRecords.status, input.expectedStatus)));
+  if (result.rowCount === 0) {
+    throw new MedicalDomainError("Rekam medis sudah berubah status, operasi dibatalkan.", 409);
+  }
   await appendRecordAudit(transaction, {
     actorUserId: input.actorUserId,
     organizationId: input.organizationId,
@@ -63,8 +67,8 @@ async function updateRecordAndAudit(
   });
 }
 
-async function getRecordForMutation(recordId: string) {
-  const [record] = await getDb()
+async function getRecordForMutation(recordId: string, tx: DatabaseTransaction) {
+  const [record] = await tx
     .select({
       id: medicalRecords.id,
       organizationId: medicalRecords.organizationId,
@@ -76,6 +80,7 @@ async function getRecordForMutation(recordId: string) {
     })
     .from(medicalRecords)
     .where(eq(medicalRecords.id, recordId))
+    .for("update")
     .limit(1);
   if (!record) {
     throw new MedicalDomainError("Rekam medis tidak ditemukan.", 404);
@@ -103,6 +108,35 @@ async function requireRecordOwner(
     );
   }
   return actor;
+}
+
+async function mutateDraftRecord(
+  recordId: string,
+  permissionKey: "medical-records:write" | "medical-records:finalize",
+  buildValues: (record: { id: string; organizationId: string; branchId: string; attendingVeterinarianId: string }) => Partial<typeof medicalRecords.$inferInsert>,
+  action: string,
+  metadata: Record<string, string | number | boolean | null>,
+) {
+  const database = getDb();
+
+  await database.transaction(async (tx) => {
+    const record = await getRecordForMutation(recordId, tx);
+    if (record.status !== "draft") {
+      throw new MedicalDomainError("Rekam medis yang sudah finalized tidak dapat diedit.");
+    }
+    const actor = await requireRecordOwner(record, permissionKey);
+
+    await updateRecordAndAudit(tx, {
+      recordId: record.id,
+      values: buildValues(record),
+      actorUserId: actor.userId,
+      organizationId: record.organizationId,
+      branchId: record.branchId,
+      action,
+      metadata,
+      expectedStatus: "draft",
+    });
+  });
 }
 
 export async function createMedicalRecord(input: unknown): Promise<string> {
@@ -144,59 +178,34 @@ export async function createMedicalRecord(input: unknown): Promise<string> {
 
 export async function updateDraftMedicalRecord(input: unknown): Promise<void> {
   const parsed = updateMedicalRecordSchema.parse(input);
-  const database = getDb();
-  const record = await getRecordForMutation(parsed.recordId);
-  if (record.status !== "draft") {
-    throw new MedicalDomainError("Rekam medis yang sudah finalized tidak dapat diedit.");
-  }
-  const actor = await requireRecordOwner(record, "medical-records:write");
-
-  await database.transaction(async (tx) => {
-    await updateRecordAndAudit(tx, {
-      recordId: record.id,
-      values: {
-        subjective: parsed.subjective,
-        objective: parsed.objective,
-        assessment: parsed.assessment,
-        plan: parsed.plan,
-        updatedAt: new Date(),
-      },
-      actorUserId: actor.userId,
-      organizationId: record.organizationId,
-      branchId: record.branchId,
-      action: "medical_record.updated",
-      metadata: { status: "draft" },
-    });
-  });
+  await mutateDraftRecord(
+    parsed.recordId,
+    "medical-records:write",
+    (_record) => ({
+      subjective: parsed.subjective,
+      objective: parsed.objective,
+      assessment: parsed.assessment,
+      plan: parsed.plan,
+      updatedAt: new Date(),
+    }),
+    "medical_record.updated",
+    { status: "draft" },
+  );
 }
 
 export async function finalizeMedicalRecord(input: unknown): Promise<void> {
   const parsed = finalizeMedicalRecordSchema.parse(input);
-  const database = getDb();
-  const record = await getRecordForMutation(parsed.recordId);
-  if (record.status !== "draft") {
-    throw new MedicalDomainError("Rekam medis sudah finalized atau dikoreksi.");
-  }
-  const actor = await requireRecordOwner(
-    record,
+  await mutateDraftRecord(
+    parsed.recordId,
     "medical-records:finalize",
+    (_record) => ({
+      status: "finalized",
+      finalizedAt: new Date(),
+      updatedAt: new Date(),
+    }),
+    "medical_record.finalized",
+    { status: "finalized" },
   );
-
-  await database.transaction(async (tx) => {
-    await updateRecordAndAudit(tx, {
-      recordId: record.id,
-      values: {
-        status: "finalized",
-        finalizedAt: new Date(),
-        updatedAt: new Date(),
-      },
-      actorUserId: actor.userId,
-      organizationId: record.organizationId,
-      branchId: record.branchId,
-      action: "medical_record.finalized",
-      metadata: { status: "finalized" },
-    });
-  });
 }
 
 export async function correctFinalizedMedicalRecord(
@@ -204,18 +213,19 @@ export async function correctFinalizedMedicalRecord(
 ): Promise<string> {
   const parsed = correctMedicalRecordSchema.parse(input);
   const database = getDb();
-  const record = await getRecordForMutation(parsed.recordId);
-  if (record.status !== "finalized") {
-    throw new MedicalDomainError(
-      "Hanya rekam medis finalized yang dapat dikoreksi.",
-    );
-  }
-  const actor = await requireRecordOwner(
-    record,
-    "medical-records:finalize",
-  );
 
   return database.transaction(async (tx) => {
+    const record = await getRecordForMutation(parsed.recordId, tx);
+    if (record.status !== "finalized") {
+      throw new MedicalDomainError(
+        "Hanya rekam medis finalized yang dapat dikoreksi.",
+      );
+    }
+    const actor = await requireRecordOwner(
+      record,
+      "medical-records:finalize",
+    );
+
     await tx
       .update(medicalRecords)
       .set({ status: "corrected", updatedAt: new Date() })

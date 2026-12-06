@@ -1,14 +1,23 @@
-import { and, eq } from "drizzle-orm";
+import { and, eq, isNull } from "drizzle-orm";
 import { getDb } from "@/db";
 import {
   boardingReservations,
   groomingRecords,
   medicalRecords,
   medications,
+  petBranchShares,
   pets,
   vaccinations,
 } from "@/db/schema";
 import { requirePermission } from "@/modules/auth/server/authorization";
+
+function activePetShareCondition(branchId: string) {
+  return and(
+    eq(petBranchShares.branchId, branchId),
+    isNull(petBranchShares.revokedAt),
+    eq(petBranchShares.petId, pets.id),
+  );
+}
 
 export async function listBranchMedicalRecords(
   organizationId: string,
@@ -30,6 +39,7 @@ export async function listBranchMedicalRecords(
     })
     .from(medicalRecords)
     .innerJoin(pets, eq(medicalRecords.petId, pets.id))
+    .innerJoin(petBranchShares, activePetShareCondition(branchId))
     .where(
       and(
         eq(medicalRecords.organizationId, organizationId),
@@ -60,6 +70,7 @@ export async function listBranchCareRecords(
         })
         .from(vaccinations)
         .innerJoin(pets, eq(vaccinations.petId, pets.id))
+        .innerJoin(petBranchShares, activePetShareCondition(branchId))
         .where(
           and(
             eq(vaccinations.organizationId, organizationId),
@@ -76,6 +87,7 @@ export async function listBranchCareRecords(
         })
         .from(medications)
         .innerJoin(pets, eq(medications.petId, pets.id))
+        .innerJoin(petBranchShares, activePetShareCondition(branchId))
         .where(
           and(
             eq(medications.organizationId, organizationId),
@@ -91,6 +103,7 @@ export async function listBranchCareRecords(
         })
         .from(groomingRecords)
         .innerJoin(pets, eq(groomingRecords.petId, pets.id))
+        .innerJoin(petBranchShares, activePetShareCondition(branchId))
         .where(
           and(
             eq(groomingRecords.organizationId, organizationId),
@@ -107,6 +120,7 @@ export async function listBranchCareRecords(
         })
         .from(boardingReservations)
         .innerJoin(pets, eq(boardingReservations.petId, pets.id))
+        .innerJoin(petBranchShares, activePetShareCondition(branchId))
         .where(
           and(
             eq(boardingReservations.organizationId, organizationId),
