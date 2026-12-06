@@ -184,4 +184,34 @@ describe("server permission policy", () => {
       isPermissionGranted([], [], "appointments:book", "platform"),
     ).toBe(false);
   });
+
+  it("requires explicit branch or organization grants for inventory management", () => {
+    const assignments: RoleAssignment[] = [
+      { roleKey: "inventory_staff", scopeKey: "branch:branch-1" },
+    ];
+    const grants: PermissionGrant[] = [
+      {
+        roleKey: "inventory_staff",
+        scopeKey: "branch:branch-1",
+        permissionKey: "inventory:manage",
+      },
+    ];
+
+    expect(
+      isPermissionGranted(
+        assignments,
+        grants,
+        "inventory:manage",
+        "branch:branch-1",
+      ),
+    ).toBe(true);
+    expect(
+      isPermissionGranted(
+        assignments,
+        grants,
+        "inventory:manage",
+        "branch:branch-2",
+      ),
+    ).toBe(false);
+  });
 });

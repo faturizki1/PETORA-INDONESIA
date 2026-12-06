@@ -1,11 +1,5 @@
 import { z } from "zod";
-
-const slug = z
-  .string()
-  .trim()
-  .min(2)
-  .max(80)
-  .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+import { slugSchema } from "@/lib/validations/slug";
 
 const money = z
   .string()
@@ -18,7 +12,7 @@ export const createServiceSchema = z.object({
   branchId: z.string().uuid(),
   categoryId: z.string().uuid().optional(),
   name: z.string().trim().min(2).max(120),
-  slug,
+  slug: slugSchema,
   description: z.string().trim().max(2000).optional(),
   price: money,
   durationMinutes: z.coerce.number().int().min(5).max(1440),

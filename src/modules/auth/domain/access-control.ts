@@ -69,6 +69,18 @@ export const permissionCatalog = [
     key: "appointments:book",
     description: "Book an appointment as a customer.",
   },
+  {
+    key: "products:manage",
+    description: "Create and manage product catalog data in an organization.",
+  },
+  {
+    key: "inventory:manage",
+    description: "Adjust, reserve, transfer, and reconcile branch inventory.",
+  },
+  {
+    key: "warehouses:manage",
+    description: "Create and manage warehouses and warehouse locations.",
+  },
 ] as const;
 
 export type PermissionKey = (typeof permissionCatalog)[number]["key"] | string;

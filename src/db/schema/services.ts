@@ -10,10 +10,12 @@ import {
   uniqueIndex,
   uuid,
 } from "drizzle-orm/pg-core";
-import { branches, organizations } from "./access";
+import { organizations } from "./access";
 import { user } from "./auth";
 import { pets } from "./customers";
 import { createdAtColumn, updatedAtColumn } from "./columns";
+import { organizationBranchScopeColumns } from "./scoped";
+import { auditActorColumns } from "./scoped";
 
 export const serviceStatus = pgEnum("service_status", [
   "active",
@@ -46,22 +48,9 @@ export const serviceCategories = pgTable("service_categories", {
   ),
 ]);
 
-function organizationBranchReferenceColumns(
-  branchDeleteAction: "cascade" | "restrict",
-) {
-  return {
-    organizationId: uuid("organization_id")
-      .notNull()
-      .references(() => organizations.id, { onDelete: "cascade" }),
-    branchId: uuid("branch_id")
-      .notNull()
-      .references(() => branches.id, { onDelete: branchDeleteAction }),
-  };
-}
-
 export const services = pgTable("services", {
   id: uuid("id").defaultRandom().primaryKey(),
-  ...organizationBranchReferenceColumns("cascade"),
+  ...organizationBranchScopeColumns("cascade"),
   categoryId: uuid("category_id").references(
     () => serviceCategories.id,
     { onDelete: "set null" },
@@ -78,11 +67,7 @@ export const services = pgTable("services", {
     .default([]),
   requirements: text("requirements"),
   status: serviceStatus("status").notNull().default("active"),
-  createdBy: text("created_by")
-    .notNull()
-    .references(() => user.id, { onDelete: "restrict" }),
-  createdAt: createdAtColumn(),
-  updatedAt: updatedAtColumn(),
+  ...auditActorColumns(),
 }, (table) => [
   uniqueIndex("services_branch_slug_unique").on(table.branchId, table.slug),
   index("services_branch_status_idx").on(table.branchId, table.status),
@@ -120,7 +105,7 @@ export const serviceAddons = pgTable("service_addons", {
 
 export const appointments = pgTable("appointments", {
   id: uuid("id").defaultRandom().primaryKey(),
-  ...organizationBranchReferenceColumns("restrict"),
+  ...organizationBranchScopeColumns("restrict"),
   customerUserId: text("customer_user_id")
     .notNull()
     .references(() => user.id, { onDelete: "restrict" }),
@@ -131,11 +116,7 @@ export const appointments = pgTable("appointments", {
   endAt: timestamp("end_at", { withTimezone: true }).notNull(),
   status: appointmentStatus("status").notNull().default("pending"),
   notes: text("notes"),
-  createdBy: text("created_by")
-    .notNull()
-    .references(() => user.id, { onDelete: "restrict" }),
-  createdAt: createdAtColumn(),
-  updatedAt: updatedAtColumn(),
+  ...auditActorColumns(),
 }, (table) => [
   index("appointments_branch_start_idx").on(table.branchId, table.startAt),
   index("appointments_pet_start_idx").on(table.petId, table.startAt),

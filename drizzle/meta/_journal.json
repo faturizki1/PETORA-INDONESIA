@@ -36,6 +36,13 @@
       "when": 1796540650284,
       "tag": "0004_dashing_toad_men",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796541195852,
+      "tag": "0005_boring_oracle",
+      "breakpoints": true
     }
   ]
 }
