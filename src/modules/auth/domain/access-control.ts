@@ -57,6 +57,18 @@ export const permissionCatalog = [
     key: "pets:update",
     description: "Update pet profiles explicitly shared with the branch.",
   },
+  {
+    key: "services:manage",
+    description: "Create and manage pet-care services in a branch.",
+  },
+  {
+    key: "appointments:manage",
+    description: "Confirm, reschedule, check in, and complete appointments in a branch.",
+  },
+  {
+    key: "appointments:book",
+    description: "Book an appointment as a customer.",
+  },
 ] as const;
 
 export type PermissionKey = (typeof permissionCatalog)[number]["key"] | string;

@@ -146,4 +146,42 @@ describe("server permission policy", () => {
       ),
     ).toBe(false);
   });
+
+  it("keeps pet-care service and appointment grants scoped to branches", () => {
+    const assignments: RoleAssignment[] = [
+      { roleKey: "groomer", scopeKey: "branch:branch-1" },
+    ];
+    const grants: PermissionGrant[] = [
+      {
+        roleKey: "groomer",
+        scopeKey: "branch:branch-1",
+        permissionKey: "appointments:manage",
+      },
+      {
+        roleKey: "groomer",
+        scopeKey: "branch:branch-1",
+        permissionKey: "services:manage",
+      },
+    ];
+
+    expect(
+      isPermissionGranted(
+        assignments,
+        grants,
+        "services:manage",
+        "branch:branch-1",
+      ),
+    ).toBe(true);
+    expect(
+      isPermissionGranted(
+        assignments,
+        grants,
+        "appointments:manage",
+        "branch:branch-2",
+      ),
+    ).toBe(false);
+    expect(
+      isPermissionGranted([], [], "appointments:book", "platform"),
+    ).toBe(false);
+  });
 });

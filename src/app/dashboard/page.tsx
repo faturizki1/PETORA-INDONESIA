@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { RouteLoading } from "@/components/route-loading";
+import { PageHeader } from "@/components/page-header";
 import { AccessDeniedError } from "@/modules/auth/server/authorization";
 import { getDashboardAccess } from "@/modules/auth/services/access-queries";
 
@@ -26,12 +27,10 @@ async function DashboardContent() {
 
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:px-6">
-      <header className="mb-8">
-        <p className="text-sm font-semibold text-[#31906a]">DASHBOARD PETORA</p>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight">
-          Halo, {access.name}
-        </h1>
-      </header>
+      <PageHeader
+        eyebrow="DASHBOARD PETORA"
+        title={`Halo, ${access.name}`}
+      />
 
       {access.isPlatformOwner && (
         <section className="mb-8 rounded-2xl border border-[#d6e2d9] bg-white p-6">
@@ -66,6 +65,12 @@ async function DashboardContent() {
               href="/customer/pets"
             >
               Hewan saya
+            </Link>
+            <Link
+              className="text-sm font-medium text-[#24765c] hover:underline"
+              href="/customer/appointments"
+            >
+              Janji temu
             </Link>
           </div>
         </section>

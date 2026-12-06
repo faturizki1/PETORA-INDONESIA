@@ -137,6 +137,7 @@ export async function listActiveBranches() {
     .select({
       id: branches.id,
       name: branches.name,
+      organizationId: organizations.id,
       organizationName: organizations.name,
     })
     .from(branches)
