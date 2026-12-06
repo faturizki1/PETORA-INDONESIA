@@ -8,6 +8,27 @@
       "when": 1796531822037,
       "tag": "0000_auth_and_rbac",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796534049876,
+      "tag": "0001_gray_luminals",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796534129462,
+      "tag": "0002_fat_the_hand",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796540096573,
+      "tag": "0003_naive_morph",
+      "breakpoints": true
     }
   ]
 }

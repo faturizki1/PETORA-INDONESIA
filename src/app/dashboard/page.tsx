@@ -48,6 +48,29 @@ async function DashboardContent() {
         </section>
       )}
 
+      {access.isCustomer && (
+        <section className="mb-8 rounded-2xl border border-[#d6e2d9] bg-white p-6">
+          <h2 className="text-lg font-semibold">Portal pelanggan</h2>
+          <p className="mt-2 text-sm text-[#668076]">
+            Perbarui profil dan kelola informasi hewan Anda.
+          </p>
+          <div className="mt-4 flex flex-wrap gap-5">
+            <Link
+              className="text-sm font-medium text-[#24765c] hover:underline"
+              href="/customer/profile"
+            >
+              Profil saya
+            </Link>
+            <Link
+              className="text-sm font-medium text-[#24765c] hover:underline"
+              href="/customer/pets"
+            >
+              Hewan saya
+            </Link>
+          </div>
+        </section>
+      )}
+
       <section>
         <h2 className="mb-4 text-lg font-semibold">Organisasi Anda</h2>
         {access.organizations.length ? (

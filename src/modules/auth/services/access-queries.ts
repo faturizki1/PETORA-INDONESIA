@@ -58,37 +58,46 @@ export async function listOrganizations() {
     .orderBy(asc(organizations.name));
 }
 
-export async function getDashboardAccess() {
-  const actor = await getAuthenticatedActor();
-  const database = getDb();
-  const [platformOwnerRole] = await database
+export async function hasPlatformRole(
+  database: ReturnType<typeof getDb>,
+  userId: string,
+  roleKey: string,
+): Promise<boolean> {
+  const [assignment] = await database
     .select({ id: userRoles.id })
     .from(userRoles)
     .innerJoin(roles, eq(userRoles.roleId, roles.id))
     .where(
       and(
-        eq(userRoles.userId, actor.userId),
+        eq(userRoles.userId, userId),
         eq(userRoles.scopeKey, "platform"),
-        eq(roles.key, "platform_owner"),
+        eq(roles.key, roleKey),
       ),
     )
     .limit(1);
+  return Boolean(assignment);
+}
+
+export async function getDashboardAccess() {
+  const actor = await getAuthenticatedActor();
+  const database = getDb();
+  const [isPlatformOwner, isCustomer] = await Promise.all([
+    hasPlatformRole(database, actor.userId, "platform_owner"),
+    hasPlatformRole(database, actor.userId, "customer"),
+  ]);
+  const organizationSelection = {
+    id: organizations.id,
+    name: organizations.name,
+    slug: organizations.slug,
+  };
   const organizationQuery = database
-    .select({
-      id: organizations.id,
-      name: organizations.name,
-      slug: organizations.slug,
-    })
+    .select(organizationSelection)
     .from(organizations)
     .orderBy(asc(organizations.name));
-  const availableOrganizations = platformOwnerRole
+  const availableOrganizations = isPlatformOwner
     ? await organizationQuery
     : await database
-        .select({
-          id: organizations.id,
-          name: organizations.name,
-          slug: organizations.slug,
-        })
+        .select(organizationSelection)
         .from(organizationMembers)
         .innerJoin(
           organizations,
@@ -104,7 +113,8 @@ export async function getDashboardAccess() {
 
   return {
     name: actor.name,
-    isPlatformOwner: Boolean(platformOwnerRole),
+    isPlatformOwner,
+    isCustomer,
     organizations: availableOrganizations,
   };
 }

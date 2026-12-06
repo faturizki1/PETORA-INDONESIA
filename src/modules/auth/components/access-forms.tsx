@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
+import { FormFeedback as ActionNotice } from "@/components/form-feedback";
 import {
   createBranchAction,
   createOrganizationAction,
@@ -25,28 +26,6 @@ type PermissionOption = {
   key: string;
   description: string;
 };
-
-function ActionNotice({
-  status,
-  message,
-}: {
-  status: "idle" | "success" | "error";
-  message: string;
-}) {
-  if (!message) return null;
-
-  return (
-    <p
-      aria-live="polite"
-      className={
-        status === "error" ? "text-sm text-red-700" : "text-sm text-[#24765c]"
-      }
-      role={status === "error" ? "alert" : "status"}
-    >
-      {message}
-    </p>
-  );
-}
 
 function SubmitButton({
   pending,

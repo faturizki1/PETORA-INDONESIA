@@ -1,9 +1,9 @@
 "use server";
 
-import { ZodError } from "zod";
 import { AuthDomainError } from "./domain/errors";
 import type { ActionState } from "./domain/action-state";
 import { AccessDeniedError } from "./server/authorization";
+import { runServerAction } from "@/lib/utils/server-action";
 import {
   acceptInvitation,
   createBranch,
@@ -19,36 +19,18 @@ import {
 } from "./services/access-management";
 import { setBranchStatusSchema } from "./validations/branch-status";
 
-async function runAction(
-  successMessage: string,
-  operation: () => Promise<unknown>,
-): Promise<ActionState> {
-  try {
-    await operation();
-    return { status: "success", message: successMessage };
-  } catch (error) {
-    if (error instanceof ZodError) {
-      return {
-        status: "error",
-        message: "Periksa kembali data yang dimasukkan.",
-      };
-    }
-    if (
-      error instanceof AuthDomainError ||
-      error instanceof AccessDeniedError
-    ) {
-      return { status: "error", message: error.message };
-    }
-    throw error;
-  }
-}
+const runAction = (successMessage: string, operation: () => Promise<unknown>) =>
+  runServerAction(successMessage, operation, (error): error is Error =>
+    error instanceof AuthDomainError || error instanceof AccessDeniedError,
+  );
 
 export async function createOrganizationAction(
   _previousState: ActionState,
   formData: FormData,
 ): Promise<ActionState> {
-  return runAction("Organisasi dibuat dan undangan Business Owner dikirim.", () =>
-    createOrganization(Object.fromEntries(formData)),
+  return runAction(
+    "Organisasi dibuat dan undangan Business Owner dikirim.",
+    () => createOrganization(Object.fromEntries(formData)),
   );
 }
 

@@ -49,6 +49,14 @@ export const permissionCatalog = [
     key: "organizations:permissions:manage",
     description: "Grant and revoke permissions on organization roles.",
   },
+  {
+    key: "pets:read",
+    description: "Read pet profiles explicitly shared with the branch.",
+  },
+  {
+    key: "pets:update",
+    description: "Update pet profiles explicitly shared with the branch.",
+  },
 ] as const;
 
 export type PermissionKey = (typeof permissionCatalog)[number]["key"] | string;

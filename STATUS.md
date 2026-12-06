@@ -1,7 +1,7 @@
 | Modul | Status (belum / sedang / selesai) | Pekerjaan tersisa | Terakhir diubah |
 |---|---|---|---|
 | auth, organizations, branches, RBAC | selesai | Terapkan migration, seed RBAC, dan bootstrap Platform Owner setelah environment PostgreSQL/Resend tersedia. | 2026-12-06 |
-| customers, pets | belum | Schema, validasi, layanan bisnis, otorisasi, UI states, audit, dan test. | 2026-12-06 |
+| customers, pets | selesai | Terapkan migration 0001-0003, seed permission `pets:read/pets:update`, dan konfigurasi STORAGE_* pada environment PostgreSQL/S3. | 2026-12-06 |
 | services, appointments | belum | Schema, validasi, layanan bisnis, otorisasi, UI states, audit, dan test. | 2026-12-06 |
 | products, categories, brands, inventory, warehouses | belum | Schema, validasi, layanan bisnis, otorisasi, UI states, audit, dan test. | 2026-12-06 |
 | cart, checkout, orders, payments, shipping, pos | belum | Schema, validasi, layanan bisnis, otorisasi, UI states, audit, dan test. | 2026-12-06 |

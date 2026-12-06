@@ -105,4 +105,45 @@ describe("server permission policy", () => {
       ),
     ).toBe(false);
   });
+
+  it("keeps pet access deny-by-default and bound to the granted branch", () => {
+    const assignments: RoleAssignment[] = [
+      { roleKey: "veterinarian", scopeKey: "branch:branch-1" },
+    ];
+    const grants: PermissionGrant[] = [
+      {
+        roleKey: "veterinarian",
+        scopeKey: "branch:branch-1",
+        permissionKey: "pets:update",
+      },
+    ];
+
+    expect(
+      isPermissionGranted([], [], "pets:read", "branch:branch-1"),
+    ).toBe(false);
+    expect(
+      isPermissionGranted(
+        assignments,
+        grants,
+        "pets:update",
+        "branch:branch-1",
+      ),
+    ).toBe(true);
+    expect(
+      isPermissionGranted(
+        assignments,
+        grants,
+        "pets:update",
+        "branch:branch-2",
+      ),
+    ).toBe(false);
+    expect(
+      isPermissionGranted(
+        assignments,
+        grants,
+        "pets:read",
+        "branch:branch-1",
+      ),
+    ).toBe(false);
+  });
 });
