@@ -289,4 +289,34 @@ describe("server permission policy", () => {
       ),
     ).toBe(false);
   });
+
+  it("requires explicit organization or branch grants for finance operations", () => {
+    const assignments: RoleAssignment[] = [
+      { roleKey: "accountant", scopeKey: "branch:branch-1" },
+    ];
+    const grants: PermissionGrant[] = [
+      {
+        roleKey: "accountant",
+        scopeKey: "branch:branch-1",
+        permissionKey: "accounting:manage",
+      },
+    ];
+
+    expect(
+      isPermissionGranted(
+        assignments,
+        grants,
+        "accounting:manage",
+        "branch:branch-1",
+      ),
+    ).toBe(true);
+    expect(
+      isPermissionGranted(
+        assignments,
+        grants,
+        "accounting:manage",
+        "branch:branch-2",
+      ),
+    ).toBe(false);
+  });
 });

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { slugSchema } from "@/lib/validations/slug";
+import { uppercaseCodeSchema } from "@/lib/validations/slug";
 
 const money = z
   .string()
@@ -29,11 +30,6 @@ export const createWarehouseSchema = z.object({
   organizationId: z.string().uuid(),
   branchId: z.string().uuid(),
   name: z.string().trim().min(2).max(120),
-  code: z
-    .string()
-    .trim()
-    .min(2)
-    .max(30)
-    .regex(/^[A-Z0-9]+(?:-[A-Z0-9]+)*$/),
+  code: uppercaseCodeSchema,
   capacityUnits: z.coerce.number().int().min(1).max(100000000).optional(),
 });

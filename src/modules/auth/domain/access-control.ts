@@ -125,6 +125,26 @@ export const permissionCatalog = [
     key: "boarding:manage",
     description: "Manage boarding reservations and logs.",
   },
+  {
+    key: "accounting:manage",
+    description: "Manage chart of accounts and post journals.",
+  },
+  {
+    key: "finance:manage",
+    description: "Manage finance records and financial adjustments.",
+  },
+  {
+    key: "procurement:manage",
+    description: "Manage suppliers, purchase requests, orders, and receipts.",
+  },
+  {
+    key: "staff:manage",
+    description: "Manage staff profiles and employment records.",
+  },
+  {
+    key: "payroll:manage",
+    description: "Record payroll periods and totals.",
+  },
 ] as const;
 
 export type PermissionKey = (typeof permissionCatalog)[number]["key"] | string;

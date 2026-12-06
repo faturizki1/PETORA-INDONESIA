@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { redirect } from "next/navigation";
 import { renderAccessDeniedError } from "./access-error";
 
-async function loadAuthorizedData<T>(
+export async function loadAuthorizedData<T>(
   operation: () => Promise<T>,
 ): Promise<{ data: T } | { error: ReactNode }> {
   try {

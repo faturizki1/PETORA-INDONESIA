@@ -30,6 +30,17 @@ export function organizationBranchScopeColumns(
   };
 }
 
+export function optionalOrganizationBranchScopeColumns(
+  branchDeleteAction: "cascade" | "restrict",
+) {
+  return {
+    ...organizationScopeColumns(),
+    branchId: uuid("branch_id").references(() => branches.id, {
+      onDelete: branchDeleteAction,
+    }),
+  };
+}
+
 export function auditActorColumns() {
   return {
     createdBy: text("created_by")
