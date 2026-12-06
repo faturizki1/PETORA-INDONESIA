@@ -1,14 +1,15 @@
 import { Suspense } from "react";
-import { redirect } from "next/navigation";
 import { PageHeader } from "@/components/page-header";
 import { RouteLoading } from "@/components/route-loading";
-import { AccessDeniedError } from "@/modules/auth/server/authorization";
 import {
   AdjustStockForm,
   CreateWarehouseForm,
   TransferStockForm,
 } from "@/modules/inventory/components/inventory-form";
 import { listBranchInventory } from "@/modules/inventory/services/queries";
+import {
+  loadBranchData,
+} from "@/lib/utils/load-authorized";
 
 export default function BranchInventoryPage(props: {
   params: Promise<{ branchId: string }>;
@@ -25,18 +26,17 @@ async function BranchInventoryContent(props: {
   params: Promise<{ branchId: string }>;
   searchParams: Promise<{ organizationId?: string }>;
 }) {
-  const { branchId } = await props.params;
-  const { organizationId } = await props.searchParams;
-  if (!organizationId) redirect("/dashboard");
-  let inventoryData: Awaited<ReturnType<typeof listBranchInventory>>;
-  try {
-    inventoryData = await listBranchInventory(organizationId, branchId);
-  } catch (error) {
-    if (error instanceof AccessDeniedError && error.status === 401) {
-      redirect("/auth/sign-in");
-    }
-    throw error;
-  }
+  const loaded = await loadBranchData(
+    props,
+    (organizationId, branchId) =>
+      listBranchInventory(organizationId, branchId),
+  );
+  if ("error" in loaded) return loaded.error;
+  const {
+    data: inventoryData,
+    branchId,
+    organizationId,
+  } = loaded;
   return (
     <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:px-6">
       <PageHeader eyebrow="INVENTARIS CABANG" title="Gudang dan stok" />

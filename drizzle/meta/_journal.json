@@ -43,6 +43,13 @@
       "when": 1796541195852,
       "tag": "0005_boring_oracle",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796542239579,
+      "tag": "0006_tan_scarecrow",
+      "breakpoints": true
     }
   ]
 }

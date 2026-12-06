@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { FormFeedback, FormSubmitButton } from "@/components/form-feedback";
 import { initialActionState } from "@/modules/auth/domain/action-state";
+import { BranchScopeFields } from "@/components/branch-scope-fields";
 import {
   adjustStockAction,
   createProductAction,
@@ -44,8 +45,7 @@ export function CreateWarehouseForm({
   const [state, action, pending] = useActionState(createWarehouseAction, initialActionState);
   return (
     <form action={action} className="space-y-4 rounded-2xl border border-[#e1e9e1] bg-white p-5">
-      <input name="organizationId" type="hidden" value={organizationId} />
-      <input name="branchId" type="hidden" value={branchId} />
+      <BranchScopeFields organizationId={organizationId} branchId={branchId} />
       <label className="block space-y-2 text-sm font-medium">Nama gudang<input className="h-10 w-full rounded-xl border border-[#d6e2d9] px-3" name="name" required /></label>
       <label className="block space-y-2 text-sm font-medium">Kode gudang<input className="h-10 w-full rounded-xl border border-[#d6e2d9] px-3" name="code" pattern="[A-Z0-9]+(?:-[A-Z0-9]+)*" required /></label>
       <label className="block space-y-2 text-sm font-medium">Kapasitas unit<input className="h-10 w-full rounded-xl border border-[#d6e2d9] px-3" name="capacityUnits" type="number" min={1} /></label>
@@ -71,8 +71,7 @@ export function AdjustStockForm({
   const [state, action, pending] = useActionState(adjustStockAction, initialActionState);
   return (
     <form action={action} className="flex flex-wrap items-end gap-3">
-      <input name="organizationId" type="hidden" value={organizationId} />
-      <input name="branchId" type="hidden" value={branchId} />
+      <BranchScopeFields organizationId={organizationId} branchId={branchId} />
       <input name="warehouseId" type="hidden" value={warehouseId} />
       <input name="productVariantId" type="hidden" value={productVariantId} />
       <label className="space-y-2 text-sm font-medium">Stok aktual

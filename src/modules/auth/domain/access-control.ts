@@ -81,6 +81,22 @@ export const permissionCatalog = [
     key: "warehouses:manage",
     description: "Create and manage warehouses and warehouse locations.",
   },
+  {
+    key: "orders:manage",
+    description: "Manage and fulfill orders in a branch.",
+  },
+  {
+    key: "payments:manage",
+    description: "Post and reverse branch payments.",
+  },
+  {
+    key: "shipping:manage",
+    description: "Manage manual shipping status and tracking.",
+  },
+  {
+    key: "pos:operate",
+    description: "Operate a POS session and create cash transactions.",
+  },
 ] as const;
 
 export type PermissionKey = (typeof permissionCatalog)[number]["key"] | string;

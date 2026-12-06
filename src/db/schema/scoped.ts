@@ -3,6 +3,13 @@ import { branches, organizations } from "./access";
 import { user } from "./auth";
 import { createdAtColumn, updatedAtColumn } from "./columns";
 
+export function timestampColumns() {
+  return {
+    createdAt: createdAtColumn(),
+    updatedAt: updatedAtColumn(),
+  };
+}
+
 export function organizationScopeColumns() {
   return {
     organizationId: uuid("organization_id")

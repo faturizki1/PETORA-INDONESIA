@@ -214,4 +214,39 @@ describe("server permission policy", () => {
       ),
     ).toBe(false);
   });
+
+  it("requires explicit payment and POS grants for commerce mutations", () => {
+    const assignments: RoleAssignment[] = [
+      { roleKey: "cashier", scopeKey: "branch:branch-1" },
+    ];
+    const grants: PermissionGrant[] = [
+      {
+        roleKey: "cashier",
+        scopeKey: "branch:branch-1",
+        permissionKey: "payments:manage",
+      },
+      {
+        roleKey: "cashier",
+        scopeKey: "branch:branch-1",
+        permissionKey: "pos:operate",
+      },
+    ];
+
+    expect(
+      isPermissionGranted(
+        assignments,
+        grants,
+        "payments:manage",
+        "branch:branch-1",
+      ),
+    ).toBe(true);
+    expect(
+      isPermissionGranted(
+        assignments,
+        grants,
+        "pos:operate",
+        "branch:branch-2",
+      ),
+    ).toBe(false);
+  });
 });
