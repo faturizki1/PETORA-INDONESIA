@@ -5,10 +5,7 @@ export const checkoutSchema = z.object({
   branchId: z.string().uuid(),
   cartId: z.string().uuid(),
   shippingAddress: z.string().trim().max(1000).optional(),
-  shippingAmount: z
-    .string()
-    .regex(/^(?:0|[1-9]\d{0,11})(?:\.\d{1,2})?$/)
-    .default("0"),
+  shippingMethodId: z.string().uuid(),
   idempotencyKey: z
     .string()
     .trim()

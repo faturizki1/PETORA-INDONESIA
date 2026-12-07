@@ -10,6 +10,7 @@ import {
   productVariants,
   products,
   shipping,
+  shippingMethods,
   stockMovements,
   warehouses,
 } from "@/db/schema";
@@ -60,6 +61,7 @@ export async function checkoutCart(input: unknown): Promise<string> {
       priceSnapshot: cartItems.priceSnapshot,
       nameSnapshot: products.name,
       skuSnapshot: productVariants.sku,
+      weightGram: products.weightGram,
     })
     .from(cartItems)
     .innerJoin(
@@ -72,7 +74,39 @@ export async function checkoutCart(input: unknown): Promise<string> {
     throw new CommerceDomainError("Keranjang kosong.", 409);
   }
 
+  // Get shipping method details
+  const [shippingMethod] = await database
+    .select({
+      id: shippingMethods.id,
+      baseFee: shippingMethods.baseFee,
+      perKgFee: shippingMethods.perKgFee,
+      minWeightKg: shippingMethods.minWeightKg,
+      maxWeightKg: shippingMethods.maxWeightKg,
+    })
+    .from(shippingMethods)
+    .where(
+      and(
+        eq(shippingMethods.id, parsed.shippingMethodId),
+        eq(shippingMethods.isActive, true),
+      ),
+    )
+    .limit(1);
+  if (!shippingMethod) {
+    throw new CommerceDomainError("Metode pengiriman tidak tersedia.", 404);
+  }
+
   return database.transaction(async (tx) => {
+    const [lockedCart] = await tx
+      .select({ id: carts.id, status: carts.status })
+      .from(carts)
+      .where(eq(carts.id, cart.id))
+      .for("update")
+      .limit(1);
+
+    if (!lockedCart || lockedCart.status !== "active") {
+      throw new CommerceDomainError("Keranjang tidak tersedia.", 404);
+    }
+
     const [warehouse] = await tx
       .select({ id: warehouses.id })
       .from(warehouses)
@@ -89,6 +123,7 @@ export async function checkoutCart(input: unknown): Promise<string> {
     }
 
     let subtotal = new Decimal(0);
+    let totalWeightGram = 0;
     for (const item of items) {
       const [stock] = await tx
         .select({
@@ -116,6 +151,11 @@ export async function checkoutCart(input: unknown): Promise<string> {
       const lineTotal = new Decimal(item.priceSnapshot).mul(item.quantity);
       subtotal = subtotal.plus(lineTotal);
 
+      // Accumulate weight for shipping calculation
+      if (item.weightGram) {
+        totalWeightGram += item.weightGram * item.quantity;
+      }
+
       await tx
         .update(inventory)
         .set({
@@ -132,8 +172,23 @@ export async function checkoutCart(input: unknown): Promise<string> {
       });
     }
 
-    const shippingAmount = new Decimal(parsed.shippingAmount);
+    // Calculate shipping cost server-side
+    const totalWeightKg = new Decimal(totalWeightGram).div(1000);
+    const minWeightKg = new Decimal(shippingMethod.minWeightKg);
+    const maxWeightKg = shippingMethod.maxWeightKg
+      ? new Decimal(shippingMethod.maxWeightKg)
+      : null;
+    const chargeableWeightKg = Decimal.max(totalWeightKg, minWeightKg);
+    if (maxWeightKg && chargeableWeightKg.greaterThan(maxWeightKg)) {
+      throw new CommerceDomainError(
+        `Total berat melebihi batas maksimum untuk metode pengiriman ini (${maxWeightKg.toFixed(2)} kg).`,
+      );
+    }
+    const baseFee = new Decimal(shippingMethod.baseFee);
+    const perKgFee = new Decimal(shippingMethod.perKgFee);
+    const shippingAmount = baseFee.plus(perKgFee.mul(chargeableWeightKg));
     const totalAmount = subtotal.plus(shippingAmount);
+
     const [order] = await tx
       .insert(orders)
       .values({
@@ -194,6 +249,9 @@ export async function checkoutCart(input: unknown): Promise<string> {
         subtotal: subtotal.toFixed(2),
         totalAmount: totalAmount.toFixed(2),
         itemCount: items.length,
+        shippingMethodId: shippingMethod.id,
+        shippingAmount: shippingAmount.toFixed(2),
+        totalWeightKg: chargeableWeightKg.toFixed(2),
       },
     });
 

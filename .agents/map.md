@@ -85,7 +85,11 @@ Dibuat oleh `pnpm map`. Perbarui dengan menjalankan perintah itu setelah perubah
 | `posStatus` | variable | `src/db/schema/commerce.ts` |
 | `posTransactions` | variable | `src/db/schema/commerce.ts` |
 | `shipping` | variable | `src/db/schema/commerce.ts` |
+| `shippingMethod` | variable | `src/db/schema/commerce.ts` |
+| `shippingMethods` | variable | `src/db/schema/commerce.ts` |
 | `shippingStatus` | variable | `src/db/schema/commerce.ts` |
+| `shippingZone` | variable | `src/db/schema/commerce.ts` |
+| `shippingZones` | variable | `src/db/schema/commerce.ts` |
 | `customerProfiles` | variable | `src/db/schema/customers.ts` |
 | `petBranchShares` | variable | `src/db/schema/customers.ts` |
 | `petDocuments` | variable | `src/db/schema/customers.ts` |
@@ -185,7 +189,11 @@ Dibuat oleh `pnpm map`. Perbarui dengan menjalankan perintah itu setelah perubah
 | `serviceStatus` | variable | `src/db/schema/index.ts` |
 | `session` | variable | `src/db/schema/index.ts` |
 | `shipping` | variable | `src/db/schema/index.ts` |
+| `shippingMethod` | variable | `src/db/schema/index.ts` |
+| `shippingMethods` | variable | `src/db/schema/index.ts` |
 | `shippingStatus` | variable | `src/db/schema/index.ts` |
+| `shippingZone` | variable | `src/db/schema/index.ts` |
+| `shippingZones` | variable | `src/db/schema/index.ts` |
 | `staffProfiles` | variable | `src/db/schema/index.ts` |
 | `staffStatus` | variable | `src/db/schema/index.ts` |
 | `stockAdjustments` | variable | `src/db/schema/index.ts` |

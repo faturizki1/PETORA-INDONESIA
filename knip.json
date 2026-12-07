@@ -5,7 +5,9 @@
     "src/modules/*/index.ts",
     "scripts/*.ts",
     "e2e/**/*.spec.ts",
-    "playwright.config.ts"
+    "playwright.config.ts",
+    "src/modules/auth/services/access-queries.ts",
+    "src/modules/commerce/services/order-status.ts"
   ],
   "project": [
     "src/**/*.{ts,tsx}",

@@ -14,7 +14,7 @@ describe("commerce validation", () => {
         organizationId: "62ea13e0-6230-45c9-90d5-5f71d16ab344",
         branchId: "e00e4a52-08c6-4798-a9fb-0bb6b419e42c",
         cartId: "e10e4a52-08c6-4798-a9fb-0bb6b419e42c",
-        shippingAmount: "15000.50",
+        shippingMethodId: "e10e4a52-08c6-4798-a9fb-0bb6b419e42c",
         idempotencyKey: "checkout_20261206_001",
       }).success,
     ).toBe(true);
@@ -23,7 +23,7 @@ describe("commerce validation", () => {
         organizationId: "62ea13e0-6230-45c9-90d5-5f71d16ab344",
         branchId: "e00e4a52-08c6-4798-a9fb-0bb6b419e42c",
         cartId: "e10e4a52-08c6-4798-a9fb-0bb6b419e42c",
-        shippingAmount: "12.345",
+        shippingMethodId: "not-a-uuid",
         idempotencyKey: "checkout_20261206_001",
       }).success,
     ).toBe(false);

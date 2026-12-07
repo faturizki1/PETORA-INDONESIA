@@ -14,42 +14,46 @@ import {
   paymentReversalSchema,
 } from "../validations/commerce";
 import { createPaymentAdapter } from "../server/payment-adapters";
+import { transitionOrderStatusTx } from "./order-status";
 
 export async function postCashPayment(input: unknown): Promise<string> {
   const parsed = cashPaymentSchema.parse(input);
   const database = getDb();
-  const [order] = await database
-    .select({
-      id: orders.id,
-      organizationId: orders.organizationId,
-      branchId: orders.branchId,
-      totalAmount: orders.totalAmount,
-      status: orders.status,
-    })
-    .from(orders)
-    .where(eq(orders.id, parsed.orderId))
-    .limit(1);
-  if (!order) {
-    throw new CommerceDomainError("Pesanan tidak ditemukan.", 404);
-  }
-  if (order.status === "cancelled" || order.status === "returned") {
-    throw new CommerceDomainError("Pesanan tidak dapat dibayar.");
-  }
-
-  const actor = await requirePermission("payments:manage", {
-    kind: "branch",
-    branchId: order.branchId,
-    organizationId: order.organizationId,
-  });
-  const amount = new Decimal(parsed.amount);
-  const total = new Decimal(order.totalAmount);
-  if (!amount.equals(total)) {
-    throw new CommerceDomainError(
-      "Jumlah pembayaran tunai harus sama dengan total pesanan.",
-    );
-  }
 
   return database.transaction(async (tx) => {
+    const [order] = await tx
+      .select({
+        id: orders.id,
+        organizationId: orders.organizationId,
+        branchId: orders.branchId,
+        totalAmount: orders.totalAmount,
+        status: orders.status,
+      })
+      .from(orders)
+      .where(eq(orders.id, parsed.orderId))
+      .for("update")
+      .limit(1);
+
+    if (!order) {
+      throw new CommerceDomainError("Pesanan tidak ditemukan.", 404);
+    }
+    if (order.status === "cancelled" || order.status === "returned") {
+      throw new CommerceDomainError("Pesanan tidak dapat dibayar.");
+    }
+
+    const actor = await requirePermission("payments:manage", {
+      kind: "branch",
+      branchId: order.branchId,
+      organizationId: order.organizationId,
+    });
+    const amount = new Decimal(parsed.amount);
+    const total = new Decimal(order.totalAmount);
+    if (!amount.equals(total)) {
+      throw new CommerceDomainError(
+        "Jumlah pembayaran tunai harus sama dengan total pesanan.",
+      );
+    }
+
     const [existing] = await tx
       .select({ id: payments.id })
       .from(payments)
@@ -83,6 +87,18 @@ export async function postCashPayment(input: unknown): Promise<string> {
         postedAt: new Date(),
       })
       .returning({ id: payments.id });
+
+    if (adapterResult.posted) {
+      await transitionOrderStatusTx(
+        tx,
+        order.id,
+        "confirmed",
+        actor.userId,
+        order.organizationId,
+        order.branchId,
+        "Pembayaran tunai diterima",
+      );
+    }
 
     await appendAuditEvent(tx, {
       actorUserId: actor.userId,

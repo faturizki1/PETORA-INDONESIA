@@ -19,7 +19,12 @@
       }
     ],
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "server-only": ["./tests/mocks/server-only.ts"],
+      "@/modules/auth/server/authorization": ["./tests/mocks/authorization.ts"],
+      "@/modules/auth/services/access-queries": ["./tests/mocks/authorization.ts"],
+      "@/modules/auth/server/audit": ["./tests/mocks/audit.ts"],
+      "@/modules/auth": ["./tests/mocks/auth.ts"]
     }
   },
   "include": [

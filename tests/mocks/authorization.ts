@@ -60,3 +60,11 @@ export async function hasRoleAssignment(
 ): Promise<boolean> {
   return true;
 }
+
+export async function hasPlatformRole(
+  _database: unknown,
+  _userId: string,
+  _roleKey: string,
+): Promise<boolean> {
+  return true;
+}

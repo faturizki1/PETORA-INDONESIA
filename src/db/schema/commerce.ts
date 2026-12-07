@@ -9,6 +9,7 @@ import {
   timestamp,
   uniqueIndex,
   uuid,
+  boolean,
 } from "drizzle-orm/pg-core";
 import { user } from "./auth";
 import { productVariants } from "./inventory";
@@ -49,6 +50,56 @@ export const shippingStatus = pgEnum("shipping_status", [
 export const posStatus = pgEnum("pos_status", [
   "open",
   "closed",
+]);
+
+export const shippingZone = pgEnum("shipping_zone", [
+  "jakarta",
+  "jabodetabek",
+  "jawa",
+  "sumatera",
+  "kalimantan",
+  "sulawesi",
+  "bali_nusa",
+  "maluku_papua",
+  "other",
+]);
+
+export const shippingMethod = pgEnum("shipping_method", [
+  "regular",
+  "express",
+  "same_day",
+  "pickup",
+]);
+
+export const shippingZones = pgTable("shipping_zones", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  ...organizationScopeColumns(),
+  name: text("name").notNull(),
+  zone: shippingZone("zone").notNull(),
+  isActive: boolean("is_active").notNull().default(true),
+  ...auditActorColumns(),
+}, (table) => [
+  uniqueIndex("shipping_zones_org_zone_unique").on(table.organizationId, table.zone),
+]);
+
+export const shippingMethods = pgTable("shipping_methods", {
+  id: uuid("id").defaultRandom().primaryKey(),
+  ...organizationScopeColumns(),
+  zoneId: uuid("zone_id")
+    .notNull()
+    .references(() => shippingZones.id, { onDelete: "cascade" }),
+  method: shippingMethod("method").notNull(),
+  name: text("name").notNull(),
+  baseFee: numeric("base_fee", { precision: 14, scale: 2 }).notNull(),
+  perKgFee: numeric("per_kg_fee", { precision: 14, scale: 2 }).notNull().default("0"),
+  minWeightKg: numeric("min_weight_kg", { precision: 10, scale: 2 }).notNull().default("0"),
+  maxWeightKg: numeric("max_weight_kg", { precision: 10, scale: 2 }),
+  estimatedDaysMin: integer("estimated_days_min").notNull(),
+  estimatedDaysMax: integer("estimated_days_max").notNull(),
+  isActive: boolean("is_active").notNull().default(true),
+  ...auditActorColumns(),
+}, (table) => [
+  uniqueIndex("shipping_methods_zone_method_unique").on(table.zoneId, table.method),
 ]);
 
 export const carts = pgTable("carts", {

@@ -51,6 +51,25 @@ export async function truncateAllTables(): Promise<void> {
     schema.boardingReservations,
     schema.pets,
     schema.customerProfiles,
+    // Commerce tables (must be before branches/organizations)
+    schema.orderStatusHistory,
+    schema.orderItems,
+    schema.shipping,
+    schema.payments,
+    schema.paymentReversals,
+    schema.posTransactions,
+    schema.posSessions,
+    schema.orders,
+    schema.cartItems,
+    schema.carts,
+    schema.stockMovements,
+    schema.inventory,
+    schema.productVariants,
+    schema.products,
+    schema.productBrands,
+    schema.productCategories,
+    schema.warehouseLocations,
+    schema.warehouses,
     schema.invitations,
     schema.userRoles,
     schema.rolePermissions,
@@ -74,7 +93,7 @@ export async function truncateAllTables(): Promise<void> {
 }
 
 export async function withTestTransaction<T>(
-  fn: (tx: Parameters<ReturnType<typeof getTestDb>["transaction"]>[0]) => Promise<T>,
+  fn: (tx: ReturnType<typeof getTestDb>["transaction"] extends Promise<infer R> ? R : never) => Promise<T>,
 ): Promise<T> {
   const db = getTestDb();
   return db.transaction(async (tx) => {
