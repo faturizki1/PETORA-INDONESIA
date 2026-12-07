@@ -4,6 +4,13 @@
 - Next.js 16 App Router, TypeScript strict, Drizzle ORM, PostgreSQL, Better Auth, Zod, shadcn/ui, Tailwind CSS.
 - Bahasa utama Indonesia; mata uang IDR; timezone Asia/Jakarta.
 
+## UI & Design System
+- **Apple-style modern**: clean, minimal, high contrast, generous whitespace, SF Pro / system font stack, subtle shadows, rounded corners (12–16px), smooth transitions (150–200ms), motion-reduce support.
+- Komponen berbasis shadcn/ui + Tailwind; extend theme di `tailwind.config.ts` untuk warna, radius, shadow, spacing Apple-like.
+- Dark mode default; light mode opsional.
+- Aksesibilitas: WCAG AA, focus-visible, reduced-motion, semantic HTML.
+- Ikon: Lucide React (consistent stroke 2px).
+
 ## Batasan wajib
 - Otorisasi harus diperiksa di server (Server Action atau Route Handler), bukan hanya di UI.
 - Nilai uang memakai `numeric`, tidak memakai floating point.
