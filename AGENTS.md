@@ -18,6 +18,7 @@
 2. Jalankan `pnpm map` dan baca `.agents/map.md`.
 3. Baca `SKILL.md` yang relevan di `.agents/skills/`.
 4. Baca dokumentasi Next.js 16 yang relevan di `node_modules/next/dist/docs/`.
+5. **Setelah menyelesaikan tugas: perbarui `STATUS.md`** — update domain terkait, DoD, bug, dan ringkasan progres.
 
 ## Struktur modul
 Ikuti urutan file dan batas ekspor publik yang dijelaskan di `.agents/skills/new-module/SKILL.md`.
@@ -28,6 +29,7 @@ Gunakan Server Action atau Route Handler untuk operasi yang memerlukan otorisasi
 - Otorisasi server, UI dengan state error/loading/kosong, dan audit trail untuk operasi penting tersedia.
 - Unit dan integration test tersedia; E2E mencakup alur kritis.
 - Keputusan domain yang belum ditentukan dicatat dalam ADR sebelum implementasi.
+- `STATUS.md` diperbarui mencerminkan status domain, DoD, dan bug terkini.
 
 ## Verifikasi wajib
 - `pnpm lint`
